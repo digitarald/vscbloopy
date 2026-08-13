@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloopySprite — shared pet runtime demo</title>
+<link rel="stylesheet" href="pet-sprite.css">
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --line: #232b36;
+    --fg: #d6dde7;
+    --dim: #8b96a5;
+    --accent: #23a8f2;
+    --good: #3fb950;
+    --bad: #f85149;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--bg); color: var(--fg);
+    font: 13px/1.5 var(--mono);
+  }
+  h1 { font-size: 18px; margin: 0 0 2px; letter-spacing: .04em; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em;
+       color: var(--dim); margin: 0 0 12px; font-weight: 600; }
+  .sub { color: var(--dim); margin: 0 0 24px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  section {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 18px; margin-bottom: 18px;
+  }
+  button {
+    font: inherit; color: var(--fg); background: #1d232c;
+    border: 1px solid var(--line); border-radius: 6px;
+    padding: 5px 10px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button[aria-pressed="true"] { background: var(--accent); color: #06121c; border-color: var(--accent); }
+  label { color: var(--dim); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row + .row { margin-top: 10px; }
+
+  /* --- state grid --- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .cell {
+    background: #11161d; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 8px 8px; text-align: center;
+  }
+  .stage {
+    height: 104px; display: flex; align-items: flex-end; justify-content: center;
+    /* wide frames overhang to the right; keep them visible */
+    overflow: visible; padding-bottom: 6px;
+  }
+  .cell .name { color: var(--fg); font-size: 11px; margin-top: 6px; }
+  .cell .meta { color: var(--dim); font-size: 10px; }
+  .cell.is-once .name::after { content: ' ↻1'; color: var(--accent); }
+  .cell.is-track .name::after { content: ' 👁'; }
+
+  /* --- gaze pad --- */
+  #gazePad {
+    position: relative; height: 220px; border: 1px dashed var(--line);
+    border-radius: 8px; background: #11161d; cursor: crosshair; overflow: hidden;
+  }
+  #gazePet { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  .hint { color: var(--dim); font-size: 11px; }
+
+  /* --- ambient --- */
+  .ambient { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: start; }
+  .ambient .stagebox {
+    background: #11161d; border: 1px solid var(--line); border-radius: 8px;
+    height: 150px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 11px; }
+  td { padding: 3px 8px 3px 0; color: var(--dim); }
+  td.v { color: var(--fg); }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 99px;
+          background: #1d232c; border: 1px solid var(--line); }
+  .pill.on { background: var(--accent); color: #06121c; border-color: var(--accent); }
+  #log {
+    height: 132px; overflow-y: auto; background: #0b0f14; border: 1px solid var(--line);
+    border-radius: 6px; padding: 8px; font-size: 11px; color: var(--dim); margin-top: 10px;
+  }
+  #log b { color: var(--fg); font-weight: 600; }
+
+  /* --- tests --- */
+  #tests { max-height: 260px; overflow-y: auto; font-size: 11px; }
+  #tests div { padding: 1px 0; }
+  .pass { color: var(--good); }
+  .fail { color: var(--bad); }
+  #testSummary { font-size: 13px; margin-bottom: 8px; }
+  code { background: #0b0f14; padding: 1px 5px; border-radius: 4px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>BloopySprite <span style="color:var(--dim);font-weight:400" id="ver"></span></h1>
+  <p class="sub">
+    Zero-dependency pixel-art pet runtime. Assets: VS Code chat pet, MIT
+    (see <code>vendor-notice.txt</code>). Serve this folder over http:// —
+    <code>file://</code> blocks canvas reads in some browsers.
+  </p>
+
+  <!-- ============================ GLOBAL ============================ -->
+  <section>
+    <h2>Global controls</h2>
+    <div class="row">
+      <label>scale</label>
+      <button data-scale="1">1× (48px)</button>
+      <button data-scale="2">2× (96px)</button>
+      <button data-scale="3">3× (144px)</button>
+      <button data-scale="4">4× (192px)</button>
+      <span style="width:16px"></span>
+      <label>reduced motion</label>
+      <button id="rmAuto" aria-pressed="true">auto</button>
+      <button id="rmOn" aria-pressed="false">force on</button>
+      <button id="rmOff" aria-pressed="false">force off</button>
+      <span class="hint" id="rmState"></span>
+    </div>
+    <div class="row">
+      <label>playback</label>
+      <button id="pauseAll">pause all</button>
+      <button id="resumeAll">resume all</button>
+      <span class="hint">Also pauses automatically when this tab is hidden — switch tabs and come back to verify no catch-up jump.</span>
+    </div>
+  </section>
+
+  <!-- ============================ STATES ============================ -->
+  <section>
+    <h2>Every state <span style="text-transform:none;letter-spacing:0">— ↻1 = one-shot, 👁 = DOM gaze</span></h2>
+    <div class="grid" id="stateGrid"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="replayOnce">replay all one-shots</button>
+      <span class="hint">One-shots hold their final frame — that terminal hold is the joke landing.</span>
+    </div>
+  </section>
+
+  <!-- ============================= GAZE ============================= -->
+  <section>
+    <h2>9-direction quantized gaze</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button id="gazeToggle" aria-pressed="true">gaze on</button>
+      <label>state</label>
+      <button class="gz" data-s="idle" aria-pressed="true">idle</button>
+      <button class="gz" data-s="rendering" aria-pressed="false">rendering</button>
+      <button class="gz" data-s="clapping" aria-pressed="false">clapping</button>
+      <button class="gz" data-s="sleep" aria-pressed="false">sleep (no gaze)</button>
+      <span class="hint">direction: <b id="gazeVal">[0,0]</b></span>
+    </div>
+    <div id="gazePad"><div id="gazePet"></div></div>
+    <p class="hint" style="margin:8px 0 0">
+      Move the pointer. Pupils snap between 9 discrete positions rather than tracking smoothly —
+      coarser reads as deliberate attention. Gaze only applies to the three states shipping
+      eyeless <code>-tracking</code> art; others have eyes baked into the sprite.
+    </p>
+  </section>
+
+  <!-- =========================== AMBIENT ============================ -->
+  <section>
+    <h2>Scripted ambient events</h2>
+    <div class="ambient">
+      <div>
+        <div class="stagebox"><div id="ambientPet"></div></div>
+        <div class="row" style="margin-top:10px">
+          <button id="mockToggle" aria-pressed="false">start</button>
+          <button id="mockSpeed">1×</button>
+        </div>
+      </div>
+      <div>
+        <table>
+          <tr><td>mood</td><td class="v"><span class="pill on" id="mMood">idle</span></td></tr>
+          <tr><td>sprite state</td><td class="v" id="mState">idle</td></tr>
+          <tr><td>busy</td><td class="v"><span class="pill" id="mBusy">false</span></td></tr>
+          <tr><td>awaitingApproval</td><td class="v"><span class="pill" id="mAppr">false</span></td></tr>
+          <tr><td>drafting</td><td class="v"><span class="pill" id="mDraft">false</span></td></tr>
+          <tr><td>idleMs</td><td class="v" id="mIdle">0</td></tr>
+          <tr><td>focused</td><td class="v"><span class="pill on" id="mFocus">true</span></td></tr>
+        </table>
+        <div class="row" style="margin-top:10px">
+          <button data-act="draft">draft</button>
+          <button data-act="send">send</button>
+          <button data-act="approve-request">need approval</button>
+          <button data-act="approve-grant">approve</button>
+          <button data-act="complete-ok">complete ✓</button>
+          <button data-act="complete-fail">cancel ✗</button>
+          <button data-act="sleep">go away</button>
+          <button data-act="wake">return</button>
+        </div>
+        <div id="log"></div>
+      </div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">
+      Sticky state drives the base animation; pulses fire transients on top
+      (<code>task.completed{ok:true}</code> → <code>buttonPress</code>, <code>{ok:false}</code> → <code>splat</code>),
+      then the base reasserts itself. Note the priority: approval outranks busy.
+    </p>
+  </section>
+
+  <!-- ============================ TESTS ============================= -->
+  <section>
+    <h2>Self-test</h2>
+    <div id="testSummary">running…</div>
+    <div id="tests"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="preloadBtn">verify all 30 asset paths load</button>
+      <span class="hint" id="preloadOut"></span>
+    </div>
+  </section>
+
+  <!-- ========================= PET HYGIENE ========================== -->
+  <section>
+    <h2>Pet hygiene — <code>BloopySprite.auditRendering(pet)</code></h2>
+    <p class="hint" style="margin:0 0 12px">
+      Pixel art survives two things: an integer <em>device</em>-pixel mapping, and being
+      left alone. This walks a live pet and reports every place either is broken —
+      including filters on <em>ancestors</em>, which still route the sprite through a
+      filter pass.
+    </p>
+    <div class="row" style="margin-bottom:12px">
+      <label>inject a violation</label>
+      <button data-hyg="clean" aria-pressed="true">clean</button>
+      <button data-hyg="blur">ancestor blur</button>
+      <button data-hyg="shadow">zero-blur shadow</button>
+      <button data-hyg="rotate">rotate</button>
+      <button data-hyg="opacity">opacity .6</button>
+      <button data-hyg="blend">blend mode</button>
+      <button data-hyg="frac">fractional left</button>
+      <button data-hyg="scale3">scale 3 (odd device ratio)</button>
+    </div>
+    <div class="row" style="align-items:flex-start;gap:24px">
+      <div style="background:#11161d;border:1px solid var(--line);border-radius:8px;padding:20px" id="hygStageWrap">
+        <div id="hygStage"></div>
+      </div>
+      <pre id="hygOut" style="flex:1;margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:10px;font-size:11px;color:var(--dim);white-space:pre-wrap;min-height:150px"></pre>
+    </div>
+  </section>
+
+  <!-- ======================= CONTRACT CHECKS ======================== -->
+  <section>
+    <h2>Contract — <code>BloopyContract</code></h2>
+    <p class="hint" style="margin:0 0 12px">
+      Four properties that separate a companion from a productivity dashboard,
+      as things you can run. Every check is adapted through callbacks, so a
+      prototype's own shape is never assumed. Below, a toy model is wired up
+      correctly, then deliberately broken.
+    </p>
+    <div class="row" style="margin-bottom:12px">
+      <label>toy model</label>
+      <button data-ct="ok" aria-pressed="true">conformant</button>
+      <button data-ct="valence">reward success</button>
+      <button data-ct="backlog">queue away events</button>
+      <button data-ct="decay">decay when away</button>
+      <button data-ct="leak">signals touch keepsake</button>
+    </div>
+    <pre id="ctOut" style="margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:10px;font-size:11px;white-space:pre-wrap;min-height:170px"></pre>
+  </section>
+
+</div>
+
+<script src="pet-sprite.js"></script>
+<script src="ambient-source.js"></script>
+<script src="contract.js"></script>
+<script src="selftest.js"></script>
+<script>
+(function () {
+  'use strict';
+  var pets = [];
+  document.getElementById('ver').textContent = 'v' + BloopySprite.VERSION;
+
+  /* ---------------- state grid ---------------- */
+  var grid = document.getElementById('stateGrid');
+  var cells = [];
+  BloopySprite.STATE_NAMES.forEach(function (name) {
+    var def = BloopySprite.STATES[name];
+    var cell = document.createElement('div');
+    cell.className = 'cell' + (def.once ? ' is-once' : '') + (def.track ? ' is-track' : '');
+    var stage = document.createElement('div');
+    stage.className = 'stage';
+    cell.appendChild(stage);
+    var label = document.createElement('div');
+    label.className = 'name';
+    label.textContent = name;
+    cell.appendChild(label);
+    var total = def.dur.reduce(function (a, b) { return a + b; }, 0);
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = def.dur.length ? (def.dur.length + 'f · ' + total + 'ms' + (def.fw !== 96 ? ' · w' + def.fw : ''))
+                                      : ('still' + (def.fw !== 96 ? ' · w' + def.fw : ''));
+    cell.appendChild(meta);
+    grid.appendChild(cell);
+
+    var pet = BloopySprite.create({ parent: stage, state: name, scale: 1, gaze: true });
+    pets.push(pet);
+    cells.push({ name: name, pet: pet, def: def });
+  });
+
+  document.getElementById('replayOnce').addEventListener('click', function () {
+    cells.forEach(function (c) { if (c.def.once) { c.pet.setState(c.name, { restart: true }); } });
+  });
+
+  /* ---------------- gaze ---------------- */
+  var gazePad = document.getElementById('gazePad');
+  var gazePet = BloopySprite.create({ parent: document.getElementById('gazePet'), state: 'idle', scale: 2 });
+  pets.push(gazePet);
+  var gazeVal = document.getElementById('gazeVal');
+
+  gazePad.addEventListener('pointermove', function (e) {
+    gazePet.lookAt(e.clientX, e.clientY);
+    gazeVal.textContent = '[' + gazePet.getGaze().join(',') + ']';
+  });
+  gazePad.addEventListener('pointerleave', function () {
+    gazePet.setGazeDirection(0, 0);
+    gazeVal.textContent = '[0,0]';
+  });
+
+  var gazeToggle = document.getElementById('gazeToggle');
+  gazeToggle.addEventListener('click', function () {
+    var on = gazeToggle.getAttribute('aria-pressed') !== 'true';
+    gazeToggle.setAttribute('aria-pressed', String(on));
+    gazeToggle.textContent = on ? 'gaze on' : 'gaze off';
+    gazePet.setGaze(on);
+  });
+
+  [].forEach.call(document.querySelectorAll('.gz'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('.gz'), function (o) { o.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      gazePet.setState(b.dataset.s, { restart: true });
+    });
+  });
+
+  /* ---------------- ambient ---------------- */
+  var ambientPet = BloopySprite.create({
+    parent: document.getElementById('ambientPet'), state: 'idle', scale: 2
+  });
+  pets.push(ambientPet);
+
+  var IDLE_DEMO_MS = 2500;   // shortened so "asleep" is demoable
+  var mock = new BloopyAmbient.MockAgentSource({
+    idleSleepMs: IDLE_DEMO_MS,
+    loop: true,
+    onStep: function (s) { log('· ' + s.do + (s.note ? '  — ' + s.note : '')); }
+  });
+
+  BloopyAmbient.bindToPet(mock, ambientPet, { idleSleepMs: IDLE_DEMO_MS });
+
+  var logEl = document.getElementById('log');
+  function log(msg, strong) {
+    var d = document.createElement('div');
+    d.innerHTML = strong ? '<b>' + msg + '</b>' : msg;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+    while (logEl.childNodes.length > 160) { logEl.removeChild(logEl.firstChild); }
+  }
+
+  mock.subscribe(function (e) {
+    if (e.type === 'state.changed') { log('mood → ' + e.state, true); }
+    else if (e.type === 'task.completed') { log('task.completed ok=' + e.ok, true); }
+    else if (e.type === 'approval.requested') { log('approval.requested "' + (e.detail || '') + '"', true); }
+    else if (e.type === 'approval.resolved') { log('approval.resolved approved=' + e.approved, true); }
+  });
+
+  function pill(id, on, text) {
+    var el = document.getElementById(id);
+    el.textContent = text == null ? String(on) : text;
+    el.classList.toggle('on', !!on);
+  }
+  setInterval(function () {
+    var s = mock.state;
+    pill('mMood', true, mock.getMood());
+    document.getElementById('mState').textContent = ambientPet.getState();
+    pill('mBusy', s.busy); pill('mAppr', s.awaitingApproval); pill('mDraft', s.drafting);
+    pill('mFocus', s.focused);
+    document.getElementById('mIdle').textContent = Math.round(s.idleMs) + ' / ' + IDLE_DEMO_MS;
+  }, 120);
+
+  var mockToggle = document.getElementById('mockToggle');
+  mockToggle.addEventListener('click', function () {
+    if (mock.isRunning()) { mock.stop(); mockToggle.textContent = 'start'; mockToggle.setAttribute('aria-pressed', 'false'); log('— script stopped —'); }
+    else { mock.start(); mockToggle.textContent = 'stop'; mockToggle.setAttribute('aria-pressed', 'true'); log('— script started —'); }
+  });
+  var speeds = [1, 2, 4], si = 0;
+  document.getElementById('mockSpeed').addEventListener('click', function () {
+    si = (si + 1) % speeds.length;
+    mock.speed = speeds[si];
+    this.textContent = speeds[si] + '×';
+    if (mock.isRunning()) { mock.stop(); mock.start(); }
+  });
+  [].forEach.call(document.querySelectorAll('[data-act]'), function (b) {
+    b.addEventListener('click', function () { mock.step(b.dataset.act, { detail: 'Run tests?' }); });
+  });
+
+  /* ---------------- global controls ---------------- */
+  [].forEach.call(document.querySelectorAll('[data-scale]'), function (b) {
+    b.addEventListener('click', function () {
+      var s = Number(b.dataset.scale);
+      cells.forEach(function (c) { c.pet.setScale(s); });
+      gazePet.setScale(Math.max(2, s));
+      ambientPet.setScale(Math.max(2, s));
+    });
+  });
+
+  function setRM(mode, pressed) {
+    pets.forEach(function (p) { p.setReducedMotion(mode); });
+    ['rmAuto', 'rmOn', 'rmOff'].forEach(function (id) {
+      document.getElementById(id).setAttribute('aria-pressed', String(id === pressed));
+    });
+    document.getElementById('rmState').textContent =
+      '→ currently ' + (pets[0].isReducedMotion() ? 'REDUCED (1-frame stills)' : 'full motion');
+  }
+  document.getElementById('rmAuto').addEventListener('click', function () { setRM('auto', 'rmAuto'); });
+  document.getElementById('rmOn').addEventListener('click', function () { setRM(true, 'rmOn'); });
+  document.getElementById('rmOff').addEventListener('click', function () { setRM(false, 'rmOff'); });
+  setRM('auto', 'rmAuto');
+
+  document.getElementById('pauseAll').addEventListener('click', function () { pets.forEach(function (p) { p.pause(); }); });
+  document.getElementById('resumeAll').addEventListener('click', function () { pets.forEach(function (p) { p.resume(); }); });
+
+  /* ---------------- tests ---------------- */
+  var res = BloopySelfTest.runTests();
+  var pass = res.filter(function (r) { return r.ok; }).length;
+  var sum = document.getElementById('testSummary');
+  sum.innerHTML = '<span class="' + (pass === res.length ? 'pass' : 'fail') + '">' +
+    pass + ' / ' + res.length + ' passed</span>';
+  var tb = document.getElementById('tests');
+  res.forEach(function (r) {
+    var d = document.createElement('div');
+    d.className = r.ok ? 'pass' : 'fail';
+    d.textContent = (r.ok ? '✓ ' : '✗ ') + r.name + (r.ok ? '' : '  — ' + r.err);
+    tb.appendChild(d);
+  });
+
+  document.getElementById('preloadBtn').addEventListener('click', function () {
+    var out = document.getElementById('preloadOut');
+    out.textContent = 'loading…';
+    BloopySprite.preload({ assetPath: './assets/chatPet/' }).then(function (r) {
+      out.innerHTML = r.failed.length
+        ? '<span class="fail">' + r.failed.length + ' FAILED: ' + r.failed.join(', ') + '</span>'
+        : '<span class="pass">all ' + r.ok.length + ' assets loaded ✓</span>';
+    });
+  });
+
+  // Expose for automated checking.
+  window.__demo = { pets: pets, cells: cells, gazePet: gazePet, ambientPet: ambientPet, mock: mock, testResults: res };
+
+  /* ---------------- pet hygiene ---------------- */
+  var hygStage = document.getElementById('hygStage');
+  var hygWrap = document.getElementById('hygStageWrap');
+  var hygOut = document.getElementById('hygOut');
+  var hygPet = BloopySprite.create({ parent: hygStage, state: 'idle', scale: 2 });
+  pets.push(hygPet);
+
+  function applyHygiene(kind) {
+    hygStage.style.cssText = '';
+    hygWrap.style.filter = '';
+    hygPet.element.style.left = '';
+    hygPet.setScale(2);
+    switch (kind) {
+      case 'blur': hygWrap.style.filter = 'blur(1.5px)'; break;
+      case 'shadow': hygWrap.style.filter = 'drop-shadow(0 6px 0 rgba(0,0,0,.45))'; break;
+      case 'rotate': hygStage.style.transform = 'rotate(8deg)'; break;
+      case 'opacity': hygStage.style.opacity = '0.6'; break;
+      case 'blend': hygStage.style.mixBlendMode = 'screen'; break;
+      case 'frac':
+        hygPet.element.style.position = 'relative';
+        hygPet.element.style.left = '10.5px';
+        break;
+      case 'scale3': hygPet.setScale(3); break;
+    }
+    var audit = BloopySprite.auditRendering(hygPet);
+    hygOut.textContent = BloopySprite.formatRenderingAudit(audit) +
+      '\n\ndevice px per source px: ' + (audit.info.scale ? audit.info.scale.devicePixelsPerSourcePixel.toFixed(3) : '?') +
+      '   (dpr ' + (audit.info.scale ? audit.info.scale.devicePixelRatio : '?') + ')' +
+      '\nancestor effects: ' + (audit.info.chain.length || 'none');
+    hygOut.style.color = audit.ok ? 'var(--good)' : (audit.errors ? 'var(--bad)' : '#d29922');
+  }
+  [].forEach.call(document.querySelectorAll('[data-hyg]'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('[data-hyg]'), function (o) { o.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      applyHygiene(b.dataset.hyg);
+    });
+  });
+  applyHygiene('clean');
+
+  /* ---------------- contract checks ---------------- */
+  function toyModel(flaw) {
+    var m = { keepsake: [], gusts: 0, away: false, pending: 0, granted: 0 };
+    // The decay arm models a care streak: it must start with something to lose.
+    var START = flaw === 'decay' ? 30 : 0;
+    return {
+      model: m,
+      emitSignal: function (rand) {
+        m.gusts++;
+        if (flaw === 'leak' && rand() < 0.05) { m.keepsake.push('leaked'); }
+      },
+      emitOutcome: function (ok) { m.gusts += (flaw === 'valence' && ok) ? 2 : 1; },
+      reset: function () { m.keepsake = []; m.gusts = 0; m.away = false; m.pending = 0; m.granted = START; },
+      beginAway: function () { if (m.away) { return; } m.away = true; m.pending = 1; },
+      duringAway: function () { if (flaw === 'backlog') { m.pending++; } },
+      endAway: function () { if (!m.away) { return; } m.away = false; m.granted += m.pending; m.pending = 0; },
+      stepAbsence: function () {
+        if (flaw === 'decay') { m.granted = Math.max(0, m.granted - 1); return; }
+        m.granted++;
+      },
+      measure: function () { return m.granted; },
+      snapshot: function () { return m.keepsake.slice(); },
+      observe: function () { return m.gusts; }
+    };
+  }
+
+  function runContract(flaw) {
+    var a = toyModel(flaw);
+    var summary = BloopyContract.runAll([
+      function () {
+        a.reset();
+        return BloopyContract.checkRandomSignalEquivalence({
+          snapshot: a.snapshot, observe: a.observe, emit: a.emitSignal, iterations: 200
+        });
+      },
+      function () {
+        a.reset();
+        return BloopyContract.checkNoOutcomeValence({
+          emitOutcome: a.emitOutcome, snapshot: a.snapshot, observe: a.observe, reset: a.reset, iterations: 20
+        });
+      },
+      function () {
+        return BloopyContract.checkAbsenceCoalescing({
+          reset: a.reset, beginAway: a.beginAway, duringAway: a.duringAway,
+          endAway: a.endAway, measure: a.measure, burst: 500
+        });
+      },
+      function () {
+        return BloopyContract.checkAdditiveOnly({
+          reset: a.reset, step: a.stepAbsence, measure: a.measure, iterations: 25
+        });
+      }
+    ]);
+    var out = document.getElementById('ctOut');
+    out.textContent = BloopyContract.format(summary);
+    out.style.color = summary.pass ? 'var(--good)' : 'var(--bad)';
+  }
+  [].forEach.call(document.querySelectorAll('[data-ct]'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('[data-ct]'), function (o) { o.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      runContract(b.dataset.ct === 'ok' ? null : b.dataset.ct);
+    });
+  });
+  runContract(null);
+
+  window.__demo.hygPet = hygPet;
+  window.__demo.applyHygiene = applyHygiene;
+  window.__demo.runContract = runContract;
+})();
+</script>
+</body>
+</html>

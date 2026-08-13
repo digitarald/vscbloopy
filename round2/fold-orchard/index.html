@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8dfc8">
+  <meta name="description" content="Fold Orchard: a tiny impossible-room game played by resizing one architectural pane.">
+  <title>FOLD ORCHARD — An Impossible Room for Bloopy</title>
+  <link rel="stylesheet" href="../shared/pet-sprite.css">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="issue-block" aria-hidden="true">
+        <span>FO</span>
+        <i>02</i>
+      </div>
+      <div class="title-block">
+        <p class="kicker">AN IMPOSSIBLE PAPER MODEL FOR ONE PIXEL PET</p>
+        <h1>FOLD <em>ORCHARD</em></h1>
+      </div>
+      <div class="brief-block">
+        <p>Three widths. One room. No correct floor plan.</p>
+        <div class="legend">
+          <span><i class="swatch swatch-red"></i>COURT</span>
+          <span><i class="swatch swatch-blue"></i>BRIDGE</span>
+          <span><i class="swatch swatch-yellow"></i>WELL</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="machine" aria-label="Fold Orchard simulated side pane">
+        <div class="machine-bar">
+          <div class="window-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p><span>MODEL</span> / SIDE PANE / <b id="topologyLabel">PERMUTATION A</b></p>
+          <div class="bar-stamp">NOT TO SCALE</div>
+        </div>
+
+        <div class="workspace" id="workspace">
+          <div class="rail" aria-hidden="true">
+            <span>F</span><span>O</span>
+            <i></i>
+            <small>96<br>PX</small>
+          </div>
+
+          <div class="crease-marker" data-magnet="0" style="--crease:32%">
+            <span>I</span>
+          </div>
+          <div class="crease-marker" data-magnet="1" style="--crease:52%">
+            <span>II</span>
+          </div>
+          <div class="crease-marker" data-magnet="2" style="--crease:74%">
+            <span>III</span>
+          </div>
+
+          <div class="side-pane" id="sidePane">
+            <canvas id="roomCanvas" aria-hidden="true"></canvas>
+            <div class="face-caption" aria-hidden="true">
+              <small id="faceIndex">FACE III</small>
+              <strong id="faceName">YELLOW WELL</strong>
+            </div>
+            <div class="pet-anchor" id="petAnchor" aria-label="Bloopy"></div>
+          </div>
+
+          <div class="drawing-plane" aria-hidden="true">
+            <div class="plane-grid"></div>
+            <p class="plane-number">Ⅲ</p>
+            <div class="ghost-plan" id="ghostPlan">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="continuity-key">
+              <i></i>
+              <span>HINGE 07</span>
+            </div>
+            <span class="north">N? ↑</span>
+          </div>
+
+          <div
+            class="divider"
+            id="divider"
+            role="separator"
+            aria-label="Fold the side pane through three magnetic widths"
+            aria-orientation="vertical"
+            aria-valuemin="32"
+            aria-valuemax="74"
+            aria-valuenow="74"
+            tabindex="0"
+          >
+            <span class="divider-line"></span>
+            <span class="divider-grip" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="divider-tag" aria-hidden="true">PULL</span>
+          </div>
+        </div>
+
+        <div class="machine-foot">
+          <div class="fold-status">
+            <span class="lamp" id="statusLamp"></span>
+            <p id="statusText" role="status" aria-live="polite">GRIP THE DIVIDER. THE WIDE FACE IS LISTENING.</p>
+          </div>
+          <div class="crease-tally" aria-label="Creases visited in this fold">
+            <span data-tally="0">I</span>
+            <span data-tally="1">II</span>
+            <span data-tally="2">III</span>
+          </div>
+          <button class="artifact-button" id="viewArtifact" type="button" disabled>
+            VIEW LAST PRESSING <b>↗</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="instructions" aria-labelledby="instructions-title">
+        <h2 id="instructions-title">THE FOLDING ORDER</h2>
+        <ol>
+          <li><b>01</b><span><strong>GRIP</strong> the red divider.</span></li>
+          <li><b>02</b><span><strong>VISIT</strong> all three magnetic creases in one pull.</span></li>
+          <li><b>03</b><span><strong>RELEASE</strong> to press an impossible floor plan.</span></li>
+        </ol>
+        <p class="keyboard-note">Keyboard: focus the divider. <kbd>Home</kbd> or <kbd>End</kbd> traverses every crease in that direction; <kbd>Enter</kbd> commits. <kbd>Esc</kbd> safely unfolds.</p>
+      </section>
+
+      <details class="signal-console" id="signalConsole">
+        <summary>
+          <span>SIMULATED SIGNAL WEATHER</span>
+          <small>COLLAPSED BY DEFAULT · NO WORK CONTENT</small>
+        </summary>
+        <div class="signal-body">
+          <p>Signals can shift one connection while Bloopy is away. Duration, result, and repeated events have no additional effect.</p>
+          <div class="signal-actions">
+            <button type="button" id="leaveButton">FOCUS AWAY</button>
+            <button type="button" id="phaseButton">NEUTRAL TASK PHASE</button>
+            <button type="button" id="returnButton">FOCUS RETURN</button>
+          </div>
+          <dl>
+            <div><dt>VISIBLE STATE</dt><dd id="focusReadout">PRESENT</dd></div>
+            <div><dt>PENDING SHIFT</dt><dd id="pendingReadout">NONE</dd></div>
+            <div><dt>COALESCED EVENTS</dt><dd id="coalescedReadout">0</dd></div>
+          </dl>
+          <p class="selftest-line" id="selftestSummary">SELFTEST: WAITING</p>
+        </div>
+      </details>
+    </main>
+
+    <footer>
+      <p>THE PET REMAINS UPRIGHT. THE BUILDING ACCEPTS RESPONSIBILITY.</p>
+      <span>FOLD ORCHARD / FIELD MODEL 02</span>
+    </footer>
+  </div>
+
+  <dialog class="artifact-dialog" id="artifactDialog" aria-labelledby="artifactTitle">
+    <form method="dialog" class="artifact-close-form">
+      <button type="submit" aria-label="Close artifact">CLOSE ×</button>
+    </form>
+    <div class="artifact-heading">
+      <p>THREE-WIDTH COMPOSITE</p>
+      <h2 id="artifactTitle">IMPOSSIBLE FLOOR PLAN</h2>
+      <span id="artifactCode">PRESSING —</span>
+      <strong class="artifact-pet-mark" id="artifactPetMark">BLOOPY’S FOLD</strong>
+    </div>
+    <canvas id="artifactCanvas" width="1200" height="720" aria-label="Layered impossible floor plan artifact"></canvas>
+    <div class="artifact-meta">
+      <p id="artifactRoute">CREASE ORDER —</p>
+      <p>No width is treated as the original.</p>
+      <button type="button" id="downloadArtifact">SAVE PRESSING</button>
+    </div>
+  </dialog>
+
+  <p class="sr-only" id="liveRegion" aria-live="assertive"></p>
+
+  <script src="../shared/pet-sprite.js"></script>
+  <script src="../shared/ambient-source.js"></script>
+  <script src="rules.js?v=3"></script>
+  <script src="selftest.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+</body>
+</html>

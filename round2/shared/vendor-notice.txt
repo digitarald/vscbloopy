@@ -1,0 +1,87 @@
+================================================================================
+THIRD-PARTY NOTICE — VS Code "chat pet" (Buddy) pixel art
+================================================================================
+
+The 30 PNG files under `assets/chatPet/` in this directory are copied
+BYTE-FOR-BYTE, without modification, from the Visual Studio Code source
+repository.
+
+  Upstream project : Visual Studio Code / Code - OSS
+  Upstream URL     : https://github.com/microsoft/vscode
+  Upstream path    : src/vs/workbench/contrib/chat/browser/widget/media/chatPet/
+  License          : MIT (repository-wide; see full text below)
+  Notes            : These assets appear in no ThirdPartyNotices entry upstream,
+                     and no separate asset license file exists in the upstream
+                     asset directory. They are first-party repository content
+                     governed by the repository's MIT license.
+
+The MIT license requires that the copyright notice and permission notice below
+be included in all copies or substantial portions of the Software. This file
+satisfies that condition for the copied assets. Keep this file alongside
+`assets/chatPet/` in any redistribution.
+
+--------------------------------------------------------------------------------
+UPSTREAM LICENSE (verbatim, from https://github.com/microsoft/vscode/LICENSE.txt)
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2015 - present Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+IMPORTANT — TRADEMARK / BRAND IS A SEPARATE MATTER FROM COPYRIGHT
+--------------------------------------------------------------------------------
+
+The MIT grant above covers copyright. It does NOT grant trademark or brand
+rights. The copied art uses the Visual Studio Code product identity colours:
+
+    Stable   ramp  #23A8F2 / #0077B8 / #004E7C
+    Insiders ramp  #24BFA5 / #009A7C / #004538   (not copied here)
+
+Before shipping anything public-facing or commercial built on these files:
+
+  * Prefer RECOLOURING away from the ramps above. The art uses strictly binary
+    alpha and only 3 opaque body colours per variant, so a 3-entry colour LUT
+    performs a lossless, pixel-exact reskin. This was verified: recolouring
+    stable -> insiders via a 3-colour LUT produced 0 differing pixels.
+  * Prefer DERIVING original silhouettes and reusing only the timing tables and
+    state machine, which carry the actual craft and no character likeness.
+  * Obtain your own legal review. This notice is documentation, not legal
+    advice.
+
+--------------------------------------------------------------------------------
+WHAT IS FIRST-PARTY IN THIS DIRECTORY (NOT COVERED BY THE NOTICE ABOVE)
+--------------------------------------------------------------------------------
+
+`pet-sprite.js`, `pet-sprite.css`, `ambient-source.js`, `selftest.js`,
+`demo.html` and `README.md` are original works written for this prototype
+foundation. They re-implement behaviour observed in the upstream widget
+(drift-free frame scheduling, double-buffered state swaps, quantized gaze) but
+share no upstream source code.
+
+The per-state frame-duration tables in `pet-sprite.js` are transcribed from the
+upstream implementation as factual timing data, with ONE exception that is
+original to this project and marked in the source:
+
+  * `yapping` — upstream ships a 5-frame animated spritesheet
+    (`buddy-yapping-*-96.spritesheet.png`) but never wires frame durations for
+    it, so upstream renders only a static still and the animated sheet is dead
+    content. The 5-frame timing used here is authored by this project.

@@ -1,0 +1,165 @@
+/* =============================================================================
+ * pet-sprite.css — presentation for BloopySprite
+ * Zero dependencies. All sizing is driven by custom properties set in JS from
+ * a single `scale`, so the pixel grid stays exact at integer scales.
+ *
+ * Geometry note: the pet body occupies the leftmost 96 source px of EVERY
+ * frame. Wide frames (typing 168, buttonPress 160) extend to the RIGHT with a
+ * prop, so `left: 0` anchoring keeps the body stable across state changes.
+ * ========================================================================== */
+
+.bloopy-pet {
+  /* Defaults; JS overwrites these from `scale`. */
+  --pet-size: 48px;
+  --pet-eye-x-left: 18px;
+  --pet-eye-x-right: 30px;
+  --pet-eye-y: 30px;
+  --pet-eye-size: 8px;
+  --pet-pupil-inset: 2px;
+  --pet-pupil-size: 4px;
+  --pet-pupil-travel: 2px;
+  --pet-pupil-color: #191a1b;
+
+  position: relative;
+  display: block;
+  width: var(--pet-size);
+  height: var(--pet-size);
+  /* Wide frames overflow to the right on purpose. */
+  overflow: visible;
+  line-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- body + speech layers ------------------------------------------------ */
+
+.bloopy-pet__body,
+.bloopy-pet__speech {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.bloopy-pet__body {
+  z-index: 1;
+}
+
+/* Upstream floats the bubble up and to the right of the pet. */
+.bloopy-pet__speech {
+  z-index: 3;
+  transform: translate(calc(var(--pet-size) * 0.52), calc(var(--pet-size) * -0.62));
+}
+
+.bloopy-pet__canvas {
+  display: block;
+  /* Binary-alpha art with no anti-aliasing => nearest-neighbour is lossless. */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+/* --- eyes (DOM pupils over the eyeless "-tracking" art) ------------------ */
+
+.bloopy-pet__eyes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bloopy-pet__eyes.is-visible {
+  visibility: visible;
+}
+
+.bloopy-pet__eye {
+  position: absolute;
+  top: var(--pet-eye-y);
+  width: var(--pet-eye-size);
+  height: var(--pet-eye-size);
+  overflow: hidden;
+}
+
+.bloopy-pet__eye--left {
+  left: var(--pet-eye-x-left);
+}
+
+.bloopy-pet__eye--right {
+  left: var(--pet-eye-x-right);
+}
+
+.bloopy-pet__pupil {
+  position: absolute;
+  top: var(--pet-pupil-inset);
+  left: var(--pet-pupil-inset);
+  width: var(--pet-pupil-size);
+  height: var(--pet-pupil-size);
+  background: var(--pet-pupil-color);
+  /* Gaze snaps between 9 discrete positions; a short ease keeps it from
+     looking mechanical without making it feel like a physics toy. */
+  transition: transform 90ms steps(2, end);
+}
+
+/* Eye-bob + blink, phase-matched to the 2000ms idle cycle (bob at 40%). */
+.bloopy-pet__eyes.is-visible {
+  animation: bloopy-pet-eye-bob 2000ms steps(1, end) infinite;
+}
+
+.bloopy-pet__eyes.is-visible .bloopy-pet__pupil {
+  animation: bloopy-pet-eye-blink 2000ms steps(1, end) infinite;
+}
+
+@keyframes bloopy-pet-eye-bob {
+  0%,
+  39.999% {
+    transform: translateY(0);
+  }
+
+  40%,
+  100% {
+    /* 4 source px => 2 CSS px at scale 1, matching upstream. */
+    transform: translateY(var(--pet-pupil-travel));
+  }
+}
+
+@keyframes bloopy-pet-eye-blink {
+  0%,
+  45.999%,
+  56%,
+  100% {
+    clip-path: inset(0);
+  }
+
+  46%,
+  55.999% {
+    clip-path: inset(25% 0);
+  }
+}
+
+/* --- reduced motion ------------------------------------------------------
+ * The runtime already swaps to a 1-frame still source. These rules stop the
+ * remaining decorative CSS motion. The pet stays fully present — only the
+ * movement is removed, never the character.
+ * ---------------------------------------------------------------------- */
+
+.bloopy-pet--reduced .bloopy-pet__eyes,
+.bloopy-pet--reduced .bloopy-pet__eyes .bloopy-pet__pupil {
+  animation: none;
+}
+
+.bloopy-pet--reduced .bloopy-pet__pupil {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloopy-pet__eyes,
+  .bloopy-pet__eyes .bloopy-pet__pupil {
+    animation: none;
+  }
+
+  .bloopy-pet__pupil {
+    transition: none;
+  }
+}

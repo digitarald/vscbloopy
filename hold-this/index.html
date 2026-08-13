@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLOOPY, HOLD THIS!</title>
+<meta name="description" content="An aquarium is springing leaks. Drag a squishy blob into the hole. Feed the fish. Survive until sunrise.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='11' fill='%2340e0c0'/><circle cx='12' cy='15' r='2.6' fill='%23103'/><circle cx='21' cy='15' r='2.6' fill='%23103'/></svg>">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1024" height="640" aria-label="Aquarium game canvas" role="img"></canvas>
+
+  <!-- ------------------------------------------------ HUD -->
+  <div id="hud" aria-hidden="false">
+    <div class="hud-row">
+      <div class="pill water" id="waterPill">
+        <span class="label">WATER</span>
+        <div class="bar"><i id="waterFill"></i><b id="waterCrit"></b></div>
+        <span class="val" id="waterVal">90%</span>
+      </div>
+
+      <div class="pill dawn">
+        <span class="label">SHIFT</span>
+        <div class="bar"><i id="dawnFill"></i></div>
+        <span class="val" id="timeVal">2:48</span>
+      </div>
+
+      <div class="pill">
+        <span class="label">LEAKS</span><span class="val big" id="leakVal">0</span>
+      </div>
+
+      <div class="pill">
+        <span class="label">SCORE</span><span class="val big" id="scoreVal">0</span>
+      </div>
+
+      <div class="pill combo" id="comboPill">
+        <span class="label">COMBO</span><span class="val big" id="comboVal">x0</span>
+      </div>
+
+      <div class="pill">
+        <span class="label">FISH</span>
+        <div class="bar happy"><i id="happyFill"></i></div>
+      </div>
+
+      <div class="pill secrets" title="Secret interactions found">
+        <span class="label">✦</span><span class="val" id="secretVal">0/5</span>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="btns">
+        <button id="btnMute" class="icon" title="Mute (M)" aria-label="Mute audio">🔊</button>
+        <button id="btnMotion" class="icon" title="Reduced motion" aria-label="Toggle reduced motion">✳</button>
+        <button id="btnHelp" class="icon" title="Help (H)" aria-label="Help">?</button>
+        <button id="btnPause" class="icon" title="Pause (P)" aria-label="Pause">⏸</button>
+      </div>
+    </div>
+    <div class="stamina-note" id="stamNote"></div>
+  </div>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <div id="rotate">
+    <div class="inner">
+      <span class="glyph">📱</span>
+      <h3>TURN THE TANK SIDEWAYS</h3>
+      <p>BLOOPY, HOLD THIS! is a landscape game — rotate your device (or widen the window) to start your shift.</p>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------ TITLE -->
+  <div class="overlay show" id="ovTitle">
+    <div class="card">
+      <h1><span class="b1">BLOOPY,</span><span class="b2">HOLD THIS!</span></h1>
+      <p class="tag">The tank is failing. You have one blob and a school of hungry idiots.</p>
+      <div class="how">
+        <div class="how-item"><span class="k">DRAG</span><p><b>Bloopy</b> into a leak. He plugs it. He does <i>not</i> enjoy it.</p></div>
+        <div class="how-item"><span class="k">CLICK</span><p>the water to drop <b>food</b>. Fed fish carry <b>repair bubbles</b>.</p></div>
+        <div class="how-item"><span class="k">WHY</span><p>Fish won't swim into a jet. <b>Plug it first</b>, then they can mend it forever.</p></div>
+        <div class="how-item"><span class="k">PULL</span><p>Bloopy sticks. Yank him hard to pop him free — then run to the next hole.</p></div>
+      </div>
+      <button id="btnStart" class="cta">START THE SHIFT</button>
+      <p class="fine">Mouse / touch / keyboard (WASD · Space · F · Q). Sound is synthesised live — headphones recommended.</p>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------ PAUSE -->
+  <div class="overlay" id="ovPause">
+    <div class="card small">
+      <h2>PAUSED</h2>
+      <div class="keys">
+        <div><kbd>Drag</kbd> move Bloopy</div>
+        <div><kbd>Click</kbd> drop food</div>
+        <div><kbd>WASD</kbd>/<kbd>↑↓←→</kbd> move cursor</div>
+        <div><kbd>Space</kbd> grab / release</div>
+        <div><kbd>F</kbd> feed at cursor (must be inside the tank)</div>
+        <div><kbd>Q</kbd> jump the cursor to the most urgent leak</div>
+        <div><kbd>Shift</kbd> move faster</div>
+        <div><kbd>M</kbd> mute · <kbd>P</kbd> pause · <kbd>R</kbd> restart</div>
+      </div>
+      <button id="btnResume" class="cta">RESUME</button>
+      <button id="btnRestart2" class="ghost">RESTART SHIFT</button>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------ HELP -->
+  <div class="overlay" id="ovHelp">
+    <div class="card">
+      <h2>HOW THE TANK WORKS</h2>
+      <ul class="rules">
+        <li><b>Leaks</b> drain faster the deeper they are. Ignore one and it <i>widens</i>.</li>
+        <li><b>Bloopy</b> is a temporary plug. Holding costs stamina (the ring around him). At zero he blows off and gets dizzy.</li>
+        <li><b>Fish</b> repair leaks permanently, but they will not swim into spray. A plugged leak is calm — that's your window.</li>
+        <li>A leak needs <b>1–3 repair bubbles</b> depending on size. Watch the pips.</li>
+        <li>Chain deliveries within 4s for a <b>combo</b>. Sealing pays out the multiplier.</li>
+        <li>Water critical? You get one <b>emergency top-up</b> per shift, and a bucket brigade if you drown.</li>
+        <li><b>Fish won't cross a spray jet.</b> If a carrier stalls it will shout <b>!</b> and bounce off the edge of the jet — that means plug it, not feed more.</li>
+        <li>There are <b>5 secrets</b>. One involves letting Bloopy nap. One involves not tapping the glass.</li>
+      </ul>
+      <button id="btnHelpClose" class="cta">GOT IT</button>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------ END -->
+  <div class="overlay" id="ovEnd">
+    <div class="card">
+      <div class="rank" id="endRank">A</div>
+      <h2 id="endTitle">SUNRISE</h2>
+      <p class="tag" id="endSub"></p>
+      <table class="tally" id="endTally"></table>
+      <div class="endbtns">
+        <button id="btnAgain" class="cta">NEW SHIFT</button>
+        <button id="btnRescue" class="ghost">BUCKET BRIGADE — KEEP GOING</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/world.js"></script>
+<script src="js/leaks.js"></script>
+<script src="js/bloopy.js"></script>
+<script src="js/fish.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+<script src="js/selftest.js"></script>
+</body>
+</html>

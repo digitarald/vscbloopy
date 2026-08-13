@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Hours — Round Two</title>
+<meta name="description" content="A quiet archive of three small gestures. Absence may author, never audit.">
+<link rel="stylesheet" href="shared/pet-sprite.css">
+<link rel="stylesheet" href="launcher.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23241b14'/><rect x='6' y='9' width='20' height='14' rx='1' fill='%23d9c9a3'/><rect x='6' y='13' width='20' height='1' fill='%23a8543f'/></svg>">
+</head>
+<body>
+
+<div class="lamp" aria-hidden="true"></div>
+
+<div class="cabinet">
+
+  <!-- ======================= DRAWER FACE ======================= -->
+  <header class="drawer">
+    <div class="drawer__plate">
+      <p class="drawer__over">BLOOPY FIELD STATION · SECOND CABINET</p>
+      <h1 class="drawer__title">AFTER<br>HOURS</h1>
+      <p class="drawer__sub">Three small gestures, filed. The lights are off; the drawer is not locked.</p>
+    </div>
+    <div class="drawer__pull" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main>
+
+    <!-- ===================== THE HOUSE RULE ===================== -->
+    <section class="card card--rule" aria-labelledby="ruleTitle">
+      <span class="tab tab--rule">HOUSE RULE</span>
+      <h2 class="card__title" id="ruleTitle">Absence may author,<br>never audit.</h2>
+      <div class="card__body">
+        <p>
+          Time you spend elsewhere is allowed to <em>make</em> things here. It is never
+          allowed to <em>measure</em> you.
+        </p>
+        <ul class="rule-list">
+          <li><b>Absence may author.</b> Coming back can deepen a thing, or leave a small gift. That is texture, not credit.</li>
+          <li><b>Absence never audits.</b> Nothing counts your hours, your work, or your visits.</li>
+          <li><b>It collapses.</b> Away four seconds or four days, you return to the same single thing, slightly more settled. There is no queue and no backlog.</li>
+          <li><b>It only ever adds.</b> Nothing here decays, expires, or is taken back.</li>
+          <li><b>Work has no valence.</b> A green build is not prettier than a red one. Neither is prettier than an idle hour.</li>
+        </ul>
+        <p class="card__aside">
+          There is no score, no streak, no rank, no completion, and nothing that is
+          waiting for you. If a thing on this shelf makes you feel behind, it is a bug.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== THE THREE ======================== -->
+    <section class="benches" aria-labelledby="benchesTitle">
+      <h2 class="section-head" id="benchesTitle">Three benches <span>five to fifteen seconds each</span></h2>
+      <div class="bench-grid" id="benchGrid"><!-- built by launcher.js --></div>
+    </section>
+
+    <!-- ========================= THE SHELF ======================== -->
+    <section class="card card--shelf" aria-labelledby="shelfTitle">
+      <span class="tab tab--shelf">SHELF</span>
+      <h2 class="card__title" id="shelfTitle">Keepsakes</h2>
+      <div class="card__body">
+        <p class="card__aside">
+          Ordered by when they were made. Never by how many, how recently, or how long it has been.
+        </p>
+        <div id="shelf" class="shelf"><!-- built by launcher.js --></div>
+        <p class="card__aside" id="shelfNote"></p>
+      </div>
+    </section>
+
+    <!-- ======================== BENCH NOTES ======================= -->
+    <section class="card card--notes" aria-labelledby="notesTitle">
+      <span class="tab tab--notes">BENCH NOTES</span>
+      <h2 class="card__title" id="notesTitle">Test status</h2>
+      <div class="card__body">
+        <p class="card__aside">
+          The shared runtime is <b>run here, now, in this page</b>. The three benches are a
+          <b>record kept by hand</b> — this page does not and cannot run their suites, so it
+          prints the command instead of pretending to check.
+        </p>
+        <div id="testStatus" class="notes"><!-- built by launcher.js --></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================== FOOTER ========================== -->
+  <footer class="colophon">
+    <div>
+      <p class="colophon__line">Everything is local. No network, no analytics, no build step.</p>
+      <p class="colophon__line">Pet art: VS Code chat pet, MIT — see <code>shared/vendor-notice.txt</code>.</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="motionToggle" class="ctl" aria-pressed="false">
+        <span class="ctl__key">MOTION</span><span class="ctl__val" id="motionVal">FULL</span>
+      </button>
+      <a class="ctl ctl--link" href="shared/demo.html">RUNTIME DEMO</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" role="status" id="announce"></p>
+
+  <!-- ========================= SELF TEST ======================== -->
+  <section class="card card--test" id="selftestCard" hidden aria-labelledby="stTitle">
+    <span class="tab tab--notes">SELF TEST</span>
+    <h2 class="card__title" id="stTitle">Launcher self-test</h2>
+    <div class="card__body">
+      <div id="selftestOut" class="notes"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="shared/pet-sprite.js"></script>
+<script src="shared/ambient-source.js"></script>
+<script src="shared/contract.js"></script>
+<script src="shared/selftest.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>

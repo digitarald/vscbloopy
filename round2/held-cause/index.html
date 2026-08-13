@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE HELD CAUSE — Incident HC-0447</title>
+<meta name="description" content="A forensic evidence bench. One frozen mishap. Rotate the time ring, amend one cause, keep both outcomes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2314161c'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23d8452f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/pet-sprite.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lab">
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ───────────────────────────────────────────── case header -->
+<header class="case-head">
+  <div class="stencil">
+    <span class="reg" aria-hidden="true"></span>
+    <div>
+      <p class="kicker">BUREAU OF SMALL MISHAPS · BENCH 3</p>
+      <h1>THE HELD <em>CAUSE</em></h1>
+    </div>
+  </div>
+  <dl class="case-meta">
+    <div><dt>CASE</dt><dd id="caseId">HC-0447</dd></div>
+    <div><dt>EXHIBIT</dt><dd id="caseProp">RESONANCE PIN, BRASS, ONE (1)</dd></div>
+    <div><dt>STATUS</dt><dd id="caseStatus" class="stamp">OPEN</dd></div>
+  </dl>
+</header>
+
+<main class="bench">
+
+  <!-- ───────────────────────────── the frozen incident: three frames -->
+  <section class="evidence" aria-labelledby="evidenceHead">
+    <h2 id="evidenceHead" class="rule-head"><span>THE INCIDENT</span><small>FROZEN · 3 FRAMES</small></h2>
+    <div class="contact-sheet" id="contactSheet">
+      <!-- frames injected -->
+    </div>
+    <p class="finding" id="finding">
+      Filed while unobserved. No harm recorded. The bench does not assign blame,
+      only causes.
+    </p>
+  </section>
+
+  <!-- ───────────────────────────── mock agent / focus control -->
+  <aside class="panel" id="panel" aria-labelledby="panelHead">
+    <button class="panel-toggle" id="panelToggle" aria-expanded="true" aria-controls="panelBody">
+      <span class="dot" id="panelDot" aria-hidden="true"></span>
+      <span id="panelHead">MOCK AGENT / FOCUS</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="panel-body" id="panelBody">
+      <dl class="readout">
+        <div><dt>MOOD</dt><dd id="moodOut">idle</dd></div>
+        <div><dt>FOCUS</dt><dd id="focusOut">HERE</dd></div>
+        <div><dt>PENDING</dt><dd id="pendingOut">1</dd></div>
+      </dl>
+      <div class="panel-actions">
+        <button class="lab-btn" id="btnTask" type="button">RUN TASK</button>
+        <button class="lab-btn" id="btnDone" type="button">END TASK</button>
+        <button class="lab-btn" id="btnAway" type="button">SIMULATE AWAY</button>
+        <button class="lab-btn ghost" id="btnReset" type="button">RESET CASE</button>
+        <button class="lab-btn ghost" id="btnForget" type="button">FORGET</button>
+      </div>
+      <p class="panel-note">
+        Blurring this window does the same thing as SIMULATE AWAY. Absence may
+        author. It never audits: nothing here counts your time or your work.
+      </p>
+      <ul class="log" id="log" aria-live="polite" aria-label="Bench log"></ul>
+    </div>
+  </aside>
+
+  <!-- ───────────────────────────── the viewing bench -->
+  <section class="viewer" id="viewer" aria-labelledby="viewerHead">
+    <h2 id="viewerHead" class="rule-head"><span>VIEWING BENCH</span><small id="phaseOut">DORMANT</small></h2>
+
+    <p class="play-tag" id="playTag" role="status" hidden>PLAYING</p>
+
+    <div class="bench-floor" id="benchFloor">
+      <div class="tableau">
+        <div class="mat">
+          <canvas id="propCanvas" width="120" height="120" aria-label="Exhibit: the resonance pin"></canvas>
+          <span class="tag">EXH. A</span>
+        </div>
+        <div class="pet-stage" id="petStage" aria-hidden="true"></div>
+        <p class="tableau-note" id="tableauNote">ASLEEP BESIDE EXHIBIT A</p>
+      </div>
+
+      <div class="ring-well">
+        <canvas id="ringCanvas" width="360" height="360"
+                role="slider" tabindex="0"
+                aria-label="Time ring. Rotate to amend the cause."
+                aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"
+                aria-valuetext="untouched"></canvas>
+        <p class="ring-hint" id="ringHint">TOUCH THE RING</p>
+      </div>
+    </div>
+
+    <div class="clause-strip" id="clauseStrip">
+      <div class="clause" data-i="0"><b>·</b><span>LET GO</span></div>
+      <div class="clause" data-i="1"><b>·</b><span>A BREATH EARLIER,</span></div>
+      <div class="clause" data-i="2"><b>·</b><span>WHILE IT WAS STILL SINGING.</span></div>
+    </div>
+
+    <p class="caption" id="caption" aria-live="polite">
+      He is asleep beside the exhibit. The incident will keep.
+    </p>
+
+    <div class="viewer-actions">
+      <button class="lab-btn" id="btnReenact" type="button">PLAY THE INCIDENT</button>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── the split keepsake -->
+  <section class="keepsake" id="keepsake" hidden aria-labelledby="keepHead">
+    <h2 id="keepHead" class="rule-head"><span>SEALED PAIR</span><small id="keepId">—</small></h2>
+    <p class="keep-name" id="keepName">—</p>
+    <div class="split">
+      <article class="card card--left">
+        <header><span class="punch" aria-hidden="true"></span><h3>WHAT HAPPENED</h3></header>
+        <p class="cause" id="leftCause">—</p>
+        <p class="outcome" id="leftOutcome">—</p>
+        <button class="lab-btn" id="btnReplayLeft" type="button">▶ REPLAY</button>
+      </article>
+      <div class="seam" aria-hidden="true"><span>KEPT TOGETHER</span></div>
+      <article class="card card--right">
+        <header><span class="punch" aria-hidden="true"></span><h3>WHAT NEARLY HAPPENED</h3></header>
+        <p class="cause" id="rightCause">—</p>
+        <p class="outcome" id="rightOutcome">—</p>
+        <button class="lab-btn" id="btnReplayRight" type="button">▶ REPLAY</button>
+      </article>
+    </div>
+    <p class="keep-foot">
+      Neither half is the correct one. Both are filed.
+    </p>
+  </section>
+</main>
+
+<footer class="legend">
+  <span>NO SCORE</span><span>NO STREAK</span><span>NO BRANCHES</span>
+  <span>NOTHING EXPIRES</span><span>LOCAL ONLY</span>
+</footer>
+
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<script src="../shared/pet-sprite.js"></script>
+<script src="../shared/ambient-source.js"></script>
+<script src="js/incident.js"></script>
+<script src="js/ring.js"></script>
+<script src="js/machine.js"></script>
+<script src="js/app.js"></script>
+<script src="js/selftest.js"></script>
+</body>
+</html>

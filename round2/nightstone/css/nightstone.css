@@ -1,0 +1,138 @@
+/* NIGHTSTONE — nightstone.css
+ * Dark mineral specimen / intimate ritual. Near-black, cold rim + warm brass,
+ * serif labels, no glow-pond softness. All chrome sits quietly at the edges so
+ * the stone and the pet own the middle.
+ */
+:root {
+  --ink: #d8dce4;
+  --ink-dim: #8b93a3;
+  --bg: #06070a;
+  --brass: #d7bd86;
+  --line: rgba(150, 168, 190, 0.16);
+  --panel: rgba(10, 12, 16, 0.82);
+  --serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%;
+  background: #000; color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none; overscroll-behavior: none;
+}
+
+#scene { position: fixed; inset: 0; }
+#stone-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* the pet is dragged; the holder is the hit target and is translated by JS */
+#pet-holder {
+  position: absolute; left: 0; top: 0;
+  width: 96px; height: 96px;          /* PET = 48*scale(2) */
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  z-index: 5;
+  outline: none;
+}
+#pet-holder:active { cursor: grabbing; }
+#pet-holder:focus-visible {
+  box-shadow: 0 0 0 2px rgba(215, 189, 134, 0.7);
+  border-radius: 10px;
+}
+
+/* contextual hint, low and quiet like a museum caption */
+.hint {
+  position: absolute; left: 50%; bottom: 22px;
+  transform: translateX(-50%) translateY(6px);
+  margin: 0; padding: 8px 16px; max-width: 82vw; text-align: center;
+  font-family: var(--serif); font-style: italic; font-size: 15px;
+  color: var(--ink); letter-spacing: 0.01em;
+  background: rgba(6, 8, 12, 0.6); border: 1px solid var(--line);
+  border-radius: 4px;
+  opacity: 0; transition: opacity 0.5s, transform 0.5s; pointer-events: none;
+}
+.hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* edge controls */
+.controls {
+  position: fixed; right: 14px; bottom: 14px; z-index: 8;
+  display: flex; gap: 8px; align-items: center;
+}
+.btn {
+  font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.02em;
+  color: var(--ink); background: rgba(12, 14, 19, 0.8);
+  border: 1px solid var(--line); border-radius: 4px;
+  padding: 8px 12px; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: rgba(22, 26, 34, 0.9); border-color: rgba(180, 198, 220, 0.32); }
+.btn:active { transform: translateY(1px); }
+.btn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
+
+/* collapsible mock agent / focus panel */
+.panel {
+  position: fixed; left: 14px; top: 14px; z-index: 8;
+  width: 250px; max-width: 78vw;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.panel-toggle {
+  width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--sans); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-dim); background: transparent; border: 0;
+  padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+}
+.panel-toggle .chev { transition: transform 0.2s; }
+.panel-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.panel-body { padding: 0 12px 12px; }
+.panel-body[hidden] { display: none; }
+.panel-note {
+  margin: 2px 0 10px; font-size: 12px; line-height: 1.5; color: var(--ink-dim);
+}
+.panel-note b { color: var(--ink); }
+.panel-row { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.chip {
+  flex: 1 1 auto; min-width: 64px;
+  font-family: var(--sans); font-size: 12px; color: var(--ink);
+  background: rgba(20, 24, 31, 0.9); border: 1px solid var(--line);
+  border-radius: 4px; padding: 7px 8px; cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, transform 0.08s;
+}
+.chip:hover { background: rgba(30, 36, 46, 0.95); }
+.chip:active { transform: translateY(1px); }
+.chip[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
+.panel-read {
+  margin: 8px 0 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11px;
+  color: var(--ink-dim); letter-spacing: 0.02em;
+}
+.panel-tip { margin: 4px 0 0; font-size: 11px; color: rgba(139, 147, 163, 0.7); line-height: 1.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+}
+
+/* Narrow: dock the signal panel as a bottom sheet and lift the controls to the
+ * top. The stone lives in the clear upper-center (see ns-render layout), so the
+ * crown/pocket is never covered — the game is playable without ever collapsing
+ * the panel. The panel body is height-capped and scrolls so it can't swallow the
+ * screen even when a curious user expands it. */
+@media (max-width: 640px) {
+  .panel {
+    top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-width: none;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .panel-body { max-height: 30vh; overflow: auto; }
+  .controls {
+    right: 10px; bottom: auto; top: 10px;
+    flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 62vw;
+  }
+  .hint { bottom: auto; top: 62px; font-size: 14px; }
+  .summary-btn { bottom: auto; top: 10px; left: 10px; transform: none; }
+}
+

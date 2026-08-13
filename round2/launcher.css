@@ -1,0 +1,592 @@
+/* =============================================================================
+ * launcher.css — After Hours, the second cabinet.
+ *
+ * A dim room, one lamp, a drawer of ruled index cards. Deliberately unlike the
+ * Field Station (bright bauhaus poster), Held Cause (cold forensic bench),
+ * Nightstone (black mineral void) and Fold Orchard (constructivist paper).
+ *
+ * PET HYGIENE: no `filter`, `mix-blend-mode`, `opacity < 1` or `transform` is
+ * ever applied to an ancestor of a `.bloopy-pet`. Depth comes from box-shadow
+ * and layered gradients only. `launcher.js` asserts this with
+ * BloopySprite.auditRendering().
+ * ========================================================================== */
+
+:root {
+  /* the room */
+  --ground: #14100c;
+  --ground-2: #1b1510;
+  --wood: #241b14;
+  --wood-edge: #0d0a07;
+
+  /* the cards */
+  --card: #d5c39c;
+  --card-hi: #e3d5b4;
+  --card-kraft: #c0a67a;
+  --rule: rgba(58, 44, 26, 0.16);
+  --margin-rule: #ab5540;
+  --ink: #2a2116;
+  --ink-soft: #5d4f3a;
+
+  /* accents */
+  --brass: #c9a227;
+  --brass-dim: #8a6f1d;
+  --oxblood: #7c3b2e;
+  --room-text: #a1917a;
+  --room-text-dim: #6d6151;
+
+  /* per-bench tab colours (muted, archival) */
+  --tab-held: #7c3b2e;
+  --tab-night: #33566b;
+  --tab-fold: #6b6329;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --stamp: "Futura", "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #221a12 0%, transparent 60%),
+    linear-gradient(180deg, var(--ground-2), var(--ground) 60%);
+  color: var(--room-text);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --- the single desk lamp ------------------------------------------------ */
+
+.lamp {
+  position: fixed;
+  top: -30vh; left: 50%; margin-left: -60vw;
+  width: 120vw; height: 90vh;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(closest-side,
+      rgba(201, 162, 39, 0.13),
+      rgba(201, 162, 39, 0.05) 45%,
+      transparent 72%);
+  animation: lamp-breathe 24s ease-in-out infinite alternate;
+}
+
+@keyframes lamp-breathe {
+  from { opacity: 0.75; }
+  to   { opacity: 1; }
+}
+
+/* --- cabinet -------------------------------------------------------------- */
+
+.cabinet {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+/* --- drawer face ---------------------------------------------------------- */
+
+.drawer {
+  position: relative;
+  background: linear-gradient(180deg, #2c2118, var(--wood) 55%, #1c150f);
+  border: 1px solid var(--wood-edge);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 170, 0.09),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5),
+    0 18px 40px rgba(0, 0, 0, 0.5);
+  padding: 30px 30px 34px;
+  margin-bottom: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.drawer__plate {
+  background: var(--card-hi);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 1px;
+  padding: 20px 24px 22px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  color: var(--ink);
+}
+
+.drawer__over {
+  margin: 0 0 6px;
+  font-family: var(--stamp);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.drawer__title {
+  margin: 0;
+  font-family: var(--stamp);
+  font-size: clamp(38px, 8vw, 68px);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.drawer__sub {
+  margin: 14px 0 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+.drawer__pull {
+  width: 96px; height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d8b442, var(--brass) 40%, #6f5714);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 200, 0.6), 0 3px 8px rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.drawer__pull span {
+  width: 62px; height: 8px; border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+/* --- the ruled index card ------------------------------------------------- */
+
+.card {
+  position: relative;
+  margin: 0 0 44px;
+  padding: 34px 34px 46px;
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 27px, var(--rule) 27px 28px),
+    linear-gradient(180deg, var(--card-hi), var(--card));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+/* the red margin rule down the left */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 22px;
+  width: 1px;
+  background: var(--margin-rule);
+  opacity: 0.5;
+}
+
+/* the catalogue rod hole */
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: 14px; left: 50%; margin-left: -8px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ground);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.card--rule { background-color: var(--card-hi); }
+.card--shelf,
+.card--notes,
+.card--test {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px),
+    linear-gradient(180deg, #cdb894, var(--card-kraft));
+}
+
+/* filing tab */
+.tab {
+  position: absolute;
+  top: -19px; left: 40px;
+  padding: 4px 14px 5px;
+  font-family: var(--stamp);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f3e7cd;
+  background: var(--oxblood);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
+}
+.tab--shelf { background: #4a4327; }
+.tab--notes { background: #3b3a36; }
+.tab--rule  { background: var(--oxblood); }
+
+.card__title {
+  margin: 0 0 18px;
+  padding-left: 26px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.card__body { padding-left: 26px; max-width: 68ch; }
+.card__body p { margin: 0 0 14px; }
+.card__aside {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.rule-list {
+  margin: 0 0 16px;
+  padding: 0 0 0 20px;
+  list-style: none;
+}
+.rule-list li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-left: 4px;
+}
+.rule-list li::before {
+  content: "§";
+  position: absolute; left: -18px; top: 0;
+  color: var(--margin-rule);
+  font-size: 13px;
+}
+.rule-list b { font-weight: 700; }
+
+/* --- section heading (on the dark ground) --------------------------------- */
+
+.section-head {
+  margin: 0 0 22px;
+  font-family: var(--stamp);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--room-text);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px;
+}
+.section-head span {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--room-text-dim);
+}
+
+/* --- bench cards ---------------------------------------------------------- */
+
+.benches { margin-bottom: 44px; }
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 34px 26px;
+}
+
+.bench {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 24px 40px;
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px),
+    linear-gradient(180deg, var(--card-hi), var(--card));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.bench::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 16px;
+  width: 1px; background: var(--margin-rule); opacity: 0.42;
+}
+
+.bench__tab {
+  position: absolute;
+  top: -19px; left: 26px;
+  padding: 4px 12px 5px;
+  font-family: var(--stamp);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f3e7cd;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
+}
+.bench--held  .bench__tab { background: var(--tab-held); }
+.bench--night .bench__tab { background: var(--tab-night); }
+.bench--fold  .bench__tab { background: var(--tab-fold); }
+
+.bench__name {
+  margin: 0 0 2px;
+  padding-left: 18px;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.bench__sub {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* the viewing slot — fixed EVEN dimensions so the pet centres on whole px */
+.bench__slot {
+  width: 160px;
+  height: 128px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  border-radius: 1px;
+  background:
+    radial-gradient(75% 60% at 50% 82%, rgba(201, 162, 39, 0.20), transparent 70%),
+    linear-gradient(180deg, #2a2119, #1a140e);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.bench__beat {
+  min-height: 2.8em;
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.bench__desc {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  font-size: 14.5px;
+  color: var(--ink);
+  flex: 1;
+}
+
+.bench__foot {
+  padding-left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bench__open {
+  display: inline-block;
+  padding: 9px 18px;
+  font-family: var(--stamp);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #f3e7cd;
+  background: #2f2519;
+  border: 1px solid #120d08;
+  border-radius: 2px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.bench__open:hover { background: #3d3021; }
+.bench__open:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+.bench__len {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.bench__step {
+  font-family: var(--stamp);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(42, 33, 22, 0.4);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.bench__step:hover { background: rgba(42, 33, 22, 0.08); }
+.bench__step:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+/* --- shelf ---------------------------------------------------------------- */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 6px 0 16px;
+}
+
+.keepsake {
+  position: relative;
+  padding: 18px 18px 20px;
+  background: #efe4c9;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-left: 4px solid var(--brass-dim);
+  border-radius: 1px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+.keepsake--sealed { border-left-color: var(--tab-held); }
+.keepsake--empty  { border-left-color: rgba(0, 0, 0, 0.25); background: #e2d6b8; }
+
+.keepsake__kind {
+  margin: 0 0 6px;
+  font-family: var(--stamp);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.keepsake__title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.keepsake__body { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+.keepsake__note {
+  margin: 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* --- bench notes / test status -------------------------------------------- */
+
+.notes { font-family: var(--mono); font-size: 12.5px; }
+
+.note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dotted rgba(42, 33, 22, 0.3);
+}
+.note-row:last-child { border-bottom: 0; }
+
+.note-row__name { min-width: 12ch; color: var(--ink); }
+.note-row__mark { font-weight: 700; }
+.note-row__mark.is-ok   { color: #4a6b32; }
+.note-row__mark.is-bad  { color: #8f2f22; }
+.note-row__src {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.note-row__cmd {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: rgba(42, 33, 22, 0.07);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.notes__stamp {
+  margin: 14px 0 0;
+  font-family: var(--stamp);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* --- colophon / controls -------------------------------------------------- */
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 26px;
+  border-top: 1px solid rgba(161, 145, 122, 0.18);
+}
+.colophon__line {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--room-text-dim);
+}
+.colophon code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--room-text);
+}
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-family: var(--stamp);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--room-text);
+  background: #1f1811;
+  border: 1px solid #0d0a07;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 170, 0.06);
+}
+.ctl:hover { color: #e6d9bf; border-color: var(--brass-dim); }
+.ctl:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.ctl__key { color: var(--room-text-dim); }
+.ctl__val { color: var(--brass); }
+.ctl[aria-pressed="true"] .ctl__val { color: #e6d9bf; }
+
+/* --- self test card ------------------------------------------------------- */
+
+.card--test .note-row__name { min-width: 0; flex: 1 1 auto; }
+
+/* --- responsive ----------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .cabinet { padding: 24px 14px 48px; }
+  .drawer {
+    grid-template-columns: 1fr;
+    padding: 22px 20px 26px;
+  }
+  .drawer__pull { justify-self: start; width: 76px; }
+  .card { padding: 28px 20px 44px; }
+  .card::before { left: 12px; }
+  .card__title, .card__body { padding-left: 14px; }
+  .bench-grid { grid-template-columns: 1fr; }
+}
+
+/* --- reduced motion ------------------------------------------------------- *
+ * The gesture sequences are stopped in JS (they become step-through), and the
+ * shared runtime swaps every sprite to a 1-frame still. Nothing is removed —
+ * only the movement.
+ * ------------------------------------------------------------------------- */
+
+body.is-reduced .lamp { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp { animation: none; }
+}

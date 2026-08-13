@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NIGHTSTONE — selftest</title>
+  <style>
+    body { margin: 0; background: #06070a; color: #d8dce4; font-family: ui-monospace, Menlo, monospace; padding: 20px; }
+    h1 { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b93a3; }
+    #out { white-space: pre-wrap; font-size: 13px; line-height: 1.5; }
+    .ok { color: #86efac; } .fail { color: #fca5a5; } .sum { margin-top: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Nightstone selftest</h1>
+  <div id="out">running…</div>
+
+  <script src="js/ns-core.js"></script>
+  <script>
+    // Capture console.log from selftest.js into the page.
+    (function () {
+      var lines = [];
+      var _log = console.log;
+      console.log = function () {
+        var s = Array.prototype.join.call(arguments, ' ');
+        lines.push(s); _log.apply(console, arguments);
+      };
+      window.addEventListener('load', function () {
+        var out = document.getElementById('out');
+        var html = lines.map(function (l) {
+          var cls = /^\s*ok/.test(l) ? 'ok' : /FAIL/.test(l) ? 'fail' : '';
+          var sum = /selftest:/.test(l) ? ' sum' : '';
+          return '<div class="' + cls + sum + '">' + l.replace(/</g, '&lt;') + '</div>';
+        }).join('');
+        out.innerHTML = html || 'no output';
+      });
+    })();
+  </script>
+  <script src="selftest.js"></script>
+</body>
+</html>

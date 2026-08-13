@@ -1,0 +1,403 @@
+/* THE HELD CAUSE — forensic pixel theatre / analog evidence lab
+ * Deliberately unlike the other four: no water, no gradients-as-scenery, no
+ * rounded game HUD. Hairlines, stencils, manila, registration marks, a bench.
+ */
+
+:root {
+  --bench:   #14161c;
+  --bench-2: #1b1e26;
+  --ink:     #0a0b0e;
+  --line:    #3a4150;
+  --manila:  #e6d9b8;
+  --paper:   #f2ecd9;
+  --stencil: #d8452f;
+  --amber:   #d9a327;
+  --lamp:    #cfe6ea;
+  --dim:     #8792a3;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --disp: "Haettenschweiler", "Arial Narrow", "Oswald", Impact, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bench);
+  color: var(--manila);
+  font-family: var(--mono);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lab {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,.022) 79px 80px),
+    repeating-linear-gradient(0deg, transparent 0 79px, rgba(255,255,255,.022) 79px 80px),
+    radial-gradient(120% 80% at 50% -10%, #232733 0%, var(--bench) 55%, #0d0f14 100%);
+  padding-bottom: 40px;
+}
+
+/* film grain, purely optical */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 99; opacity: .05;
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0.5px, transparent 0.6px),
+    radial-gradient(circle at 70% 60%, #fff 0.5px, transparent 0.6px),
+    radial-gradient(circle at 40% 80%, #fff 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px, 13px 13px;
+  mix-blend-mode: overlay;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ───────────────────────────────────────────── case header */
+.case-head {
+  display: flex; flex-wrap: wrap; gap: 18px;
+  align-items: flex-end; justify-content: space-between;
+  padding: 22px clamp(16px, 3vw, 40px) 16px;
+  border-bottom: 2px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+}
+.stencil { display: flex; align-items: center; gap: 16px; }
+.reg {
+  width: 34px; height: 34px; flex: none; border: 1px solid var(--stencil); border-radius: 50%;
+  position: relative;
+}
+.reg::before, .reg::after {
+  content: ""; position: absolute; background: var(--stencil);
+}
+.reg::before { left: 50%; top: -6px; bottom: -6px; width: 1px; }
+.reg::after { top: 50%; left: -6px; right: -6px; height: 1px; }
+.kicker { margin: 0 0 4px; font-size: 9px; letter-spacing: .26em; color: var(--dim); }
+h1 {
+  margin: 0; font-family: var(--disp); font-weight: 400;
+  font-size: clamp(34px, 5.2vw, 62px); line-height: .82; letter-spacing: .01em;
+  color: var(--paper); text-transform: uppercase;
+}
+h1 em { font-style: normal; color: var(--stencil); }
+
+.case-meta { display: flex; gap: 26px; margin: 0; flex-wrap: wrap; }
+.case-meta div { display: grid; gap: 3px; }
+.case-meta dt { font-size: 8px; letter-spacing: .2em; color: var(--dim); }
+.case-meta dd { margin: 0; font-size: 12px; color: var(--paper); }
+.stamp {
+  border: 2px solid var(--stencil); color: var(--stencil) !important;
+  padding: 1px 8px; letter-spacing: .18em; font-weight: 700;
+  transform: rotate(-2.5deg); display: inline-block;
+}
+.stamp.sealed { border-color: var(--amber); color: var(--amber) !important; }
+
+/* ───────────────────────────────────────────── bench grid */
+.bench {
+  display: grid; gap: 2px;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 380px);
+  grid-template-areas: "evidence panel" "viewer viewer" "keepsake keepsake";
+  padding: 2px clamp(10px, 2vw, 26px);
+  max-width: 1500px; margin: 0 auto;
+}
+.evidence { grid-area: evidence; }
+.panel    { grid-area: panel; }
+.viewer   { grid-area: viewer; }
+.keepsake { grid-area: keepsake; }
+
+.evidence, .panel, .viewer, .keepsake {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(0,0,0,.18));
+  padding: 16px clamp(12px, 2vw, 22px) 20px;
+}
+
+.rule-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  font-size: 11px; letter-spacing: .24em; font-weight: 700; color: var(--paper);
+}
+.rule-head small { font-size: 9px; letter-spacing: .18em; color: var(--dim); font-weight: 400; }
+
+/* ───────────────────────────────────────────── contact sheet */
+.contact-sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.frame {
+  position: relative; background: #0c0e13; border: 1px solid var(--line);
+  padding: 8px 8px 10px;
+}
+.frame::after {           /* sprocket strip */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 3px, transparent 3px 9px);
+  opacity: .5;
+}
+.frame canvas {
+  width: 100%; height: auto; display: block; margin-top: 6px;
+  image-rendering: pixelated; background: #070809;
+  border: 1px solid #232833;
+}
+.frame .slug { font-size: 8px; letter-spacing: .16em; color: var(--amber); }
+.frame .cap  { margin: 7px 0 3px; font-size: 11px; line-height: 1.35; color: var(--paper); }
+.frame .det  { margin: 0; font-size: 9.5px; line-height: 1.4; color: var(--dim); }
+
+.finding {
+  margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--line);
+  font-size: 10.5px; line-height: 1.6; color: var(--dim); max-width: 62ch;
+}
+
+/* ───────────────────────────────────────────── mock agent panel */
+.panel { display: flex; flex-direction: column; }
+.panel-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  color: var(--paper); font: 700 11px/1 var(--mono); letter-spacing: .24em;
+  padding: 0 0 8px; margin-bottom: 14px; cursor: pointer; text-align: left;
+}
+.panel-toggle .chev { margin-left: auto; transition: transform .18s; }
+.panel.collapsed .panel-toggle .chev { transform: rotate(-90deg); }
+.panel.collapsed .panel-body { display: none; }
+.dot { width: 8px; height: 8px; background: var(--dim); flex: none; }
+.dot.busy { background: var(--amber); }
+.dot.away { background: var(--stencil); }
+
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
+.readout dt { font-size: 8px; letter-spacing: .18em; color: var(--dim); }
+.readout dd { margin: 3px 0 0; font-size: 12px; color: var(--paper); }
+
+.panel-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-btn {
+  font: 700 10px/1 var(--mono); letter-spacing: .14em;
+  background: var(--manila); color: var(--ink);
+  border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  padding: 8px 11px; cursor: pointer;
+}
+.lab-btn:hover { background: var(--paper); }
+.lab-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.lab-btn:disabled { opacity: .32; cursor: default; transform: none; box-shadow: 2px 2px 0 var(--ink); }
+.lab-btn.ghost { background: transparent; color: var(--dim); border-color: var(--line); box-shadow: none; }
+.lab-btn.ghost:hover { color: var(--paper); border-color: var(--paper); }
+
+.panel-note { margin: 14px 0 10px; font-size: 9.5px; line-height: 1.6; color: var(--dim); }
+.log {
+  list-style: none; margin: 0; padding: 8px; flex: 1; min-height: 92px; max-height: 150px;
+  overflow: auto; border: 1px solid var(--line); background: #0a0c10;
+  font-size: 9.5px; line-height: 1.7; color: var(--dim);
+}
+.log li::before { content: "› "; color: var(--amber); }
+.log li.hi { color: var(--paper); }
+
+/* ───────────────────────────────────────────── viewing bench */
+.bench-floor {
+  display: grid; grid-template-columns: 1fr 340px;
+  align-items: end; gap: clamp(14px, 3vw, 40px);
+  padding: 10px 0 14px; min-height: 250px;
+  border-bottom: 1px solid var(--line);
+}
+.tableau {
+  position: relative; display: flex; align-items: flex-end; gap: 4px;
+  justify-self: start; padding-bottom: 14px;
+}
+.tableau::before {                 /* the bench edge they both rest on */
+  content: ""; position: absolute; left: -10px; right: -20px; bottom: 6px;
+  height: 2px; background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+}
+.tableau-note {
+  position: absolute; left: 2px; bottom: -8px; margin: 0;
+  font-size: 8px; letter-spacing: .2em; color: var(--dim); white-space: nowrap;
+}
+/* bench lamp — a cone of light falls from off-frame onto the exhibit */
+.tableau::after {
+  content: ""; position: absolute; left: 54%; bottom: 14px;
+  width: 390px; height: 260px; transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(207,230,234,.15), rgba(207,230,234,.03) 62%, transparent);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .bench { grid-template-columns: 1fr; grid-template-areas: "evidence" "panel" "viewer" "keepsake"; }
+  .bench-floor { grid-template-columns: 1fr; justify-items: center; }
+  .tableau { justify-self: center; }
+}
+/* narrow: everything stacks, nothing runs off the side */
+@media (max-width: 620px) {
+  .contact-sheet { grid-template-columns: 1fr; }
+  .readout { grid-template-columns: repeat(2, 1fr); }
+  .tableau::after { display: none; }
+}
+/* At phone widths the tableau stacks: the exhibit sits on the shelf above the
+ * bench and Bloopy gets the whole row. The pet keeps integer scale 3 — the
+ * only thing that changes is how much room it is given. `buttonPress` is a
+ * 160px-wide source frame (240 display px) that overflows to the right of the
+ * 144px body, so the row must be at least that wide, and `overflow-x: clip`
+ * on the section guarantees it can never create a horizontal scrollbar.
+ * (This block sits AFTER the base .tableau/.pet-stage rules on purpose — at
+ * equal specificity the later declaration is the one that wins.) */
+.viewer, .bench-floor { overflow-x: clip; }
+/* grid children must be allowed to shrink below their content width */
+.bench > section, .bench > aside, .contact-sheet > *, .readout > *, .clause { min-width: 0; }
+.frame canvas, .mat canvas { max-width: 100%; }
+
+.mat { position: relative; align-self: flex-end; }
+.mat canvas {
+  display: block; image-rendering: pixelated;
+  background: #0b0d11; border: 1px solid var(--line); padding: 6px;
+}
+.mat .tag {
+  position: absolute; top: -9px; left: 8px; background: var(--manila); color: var(--ink);
+  font-size: 8px; font-weight: 700; letter-spacing: .16em; padding: 2px 6px;
+  transform: rotate(-3deg);
+}
+
+/* No `filter` anywhere in the pet's ancestor chain — a filter on an ancestor
+ * forces the subtree into its own compositing layer, which resamples pixel art
+ * and creates a containing block. The bench shadow lives on the ::after
+ * pseudo-element instead, which is a sibling box, not an ancestor. */
+.pet-stage {
+  position: relative;
+  min-height: 150px; min-width: 250px;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.pet-stage::after {                /* bench shadow */
+  content: ""; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+  width: 150px; height: 10px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.62), rgba(0,0,0,0) 72%);
+}
+
+/* phone: stack the tableau and left-align the pet so the 240px-wide
+ * `buttonPress` frame has somewhere to go without shrinking the sprite off
+ * integer scale 3. Placed after the base rules so it actually wins. */
+@media (max-width: 480px) {
+  .bench-floor { min-height: 0; }
+  .tableau {
+    flex-direction: column; align-items: flex-start; gap: 10px;
+    width: 100%; justify-self: stretch; padding-bottom: 16px;
+  }
+  .tableau::before { bottom: 8px; left: 0; right: 0; }
+  .mat { align-self: flex-start; }        /* column axis: flex-end would push it right */
+  .mat canvas { width: 78px; height: 78px; }
+  .pet-stage {
+    min-width: 0; width: 100%; min-height: 156px;
+    justify-content: flex-start;
+  }
+  .pet-stage::after { left: 72px; transform: none; width: 120px; }
+}
+
+.ring-well { justify-self: end; align-self: end; position: relative; padding-bottom: 20px; }
+.ring-well canvas {
+  display: block; width: 288px; height: 288px; cursor: grab; touch-action: none;
+}
+.ring-well canvas:active { cursor: grabbing; }
+.ring-well canvas:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.ring-hint {
+  position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%);
+  margin: 0; font-size: 9px; letter-spacing: .2em; color: var(--dim); white-space: nowrap;
+}
+
+.clause-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 16px 0 0; }
+.clause {
+  display: flex; align-items: center; gap: 9px;
+  border: 1px solid var(--line); padding: 10px 12px;
+  font-size: 11px; letter-spacing: .06em; color: #545c6b;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.clause b { color: var(--line); font-size: 15px; line-height: 1; }
+.clause.on { color: var(--paper); border-color: var(--amber); background: rgba(217,163,39,.08); }
+.clause.on b { color: var(--amber); }
+
+.caption {
+  margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--amber);
+  background: rgba(255,255,255,.03); font-size: 12px; line-height: 1.6; color: var(--paper);
+  min-height: 44px;
+}
+.viewer-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* narrow overrides for rules declared above — later wins at equal specificity */
+@media (max-width: 620px) {
+  .ring-well { justify-self: center; padding-bottom: 24px; }
+  .ring-well canvas { width: min(288px, 72vw); height: min(288px, 72vw); }
+  .clause-strip { grid-template-columns: 1fr; gap: 4px; }
+  .clause { padding: 9px 11px; }
+}
+
+/* playback marker — proves the bench is the thing that is running */
+.play-tag {
+  margin: 0 0 6px; padding: 6px 10px; align-self: start; display: inline-block;
+  font-size: 9px; letter-spacing: .22em; color: var(--ink);
+  background: var(--amber); border: 1px solid var(--ink);
+}
+.play-tag[hidden] { display: none; }   /* an explicit display would defeat [hidden] */
+.viewer.is-playing { box-shadow: inset 0 0 0 1px rgba(217,163,39,.45); }
+
+/* ───────────────────────────────────────────── keepsake */
+.keepsake { margin-top: 2px; }
+.keep-name {
+  margin: 0 0 14px; font-family: var(--disp); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(26px, 3.6vw, 44px); line-height: .9; color: var(--paper); letter-spacing: .01em;
+}
+.split { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: stretch; gap: 0; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .seam { display: none; }
+}
+.card {
+  background: var(--manila); color: var(--ink); padding: 18px 18px 16px;
+  border: 1px solid var(--ink); position: relative; min-height: 190px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+/* Both halves are filed on the same stock, at the same weight. The only
+ * difference is the label and the punch — nothing here says which one won. */
+.card--left  .punch { background: var(--bench); }
+.card--right .punch { background: var(--bench); }
+.card--left  { box-shadow: inset 0 0 0 2px rgba(58,65,80,.45); }
+.card--right { box-shadow: inset 0 0 0 2px rgba(58,65,80,.45); }
+.card header { display: flex; align-items: center; gap: 10px; }
+.card h3 { margin: 0; font-size: 11px; letter-spacing: .2em; }
+.punch { width: 12px; height: 12px; border-radius: 50%; background: var(--bench); flex: none; }
+.card .cause { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 700; }
+.card .outcome { margin: 0; font-size: 11.5px; line-height: 1.5; color: #4a4436; flex: 1; }
+.card .lab-btn { align-self: flex-start; }
+.seam {
+  display: grid; place-items: center; background: repeating-linear-gradient(
+    180deg, var(--line) 0 5px, transparent 5px 11px);
+}
+.seam span {
+  writing-mode: vertical-rl; font-size: 7.5px; letter-spacing: .22em; color: var(--dim);
+  background: var(--bench-2); padding: 8px 3px;
+}
+.keep-foot { margin: 14px 0 0; font-size: 10px; letter-spacing: .1em; color: var(--dim); }
+
+/* ───────────────────────────────────────────── footer */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 18px; justify-content: center;
+  padding: 22px 16px 4px; font-size: 8px; letter-spacing: .24em; color: #4d5666;
+}
+
+/* ───────────────────────────────────────────── selftest panel */
+#selftest {
+  position: fixed; right: 10px; top: 10px; z-index: 100; width: min(440px, 46vw);
+  max-height: 92vh; overflow: auto; padding: 12px 14px;
+  background: #06070a; border: 2px solid var(--amber); color: var(--manila);
+  font: 11px/1.55 var(--mono);
+}
+#selftest.bad { border-color: var(--stencil); }
+#selftest h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .16em; color: var(--amber); }
+#selftest.bad h4 { color: var(--stencil); }
+#selftest div.p { color: #7f8aa0; }
+#selftest div.f { color: #ff9a8a; font-weight: 700; }
+#selftest em { display: block; padding-left: 14px; color: var(--amber); font-style: normal; }
+
+/* The OS preference applies unless the URL explicitly asked for full motion.
+ * `?motion=full` sets html[data-motion="full"], which opts every rule below
+ * out — so the query string is authoritative in CSS as well as in JS. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  html:not([data-motion="full"]) .lab-btn:active { transform: none; }
+  html:not([data-motion="full"]) .grain { display: none; }
+  html:not([data-motion="full"]) .mat .tag { transform: none; }
+}
+/* `html.reduced` is set by JS from the resolved policy (OS or ?motion=). It is
+ * the single source of truth once the app has booted. */
+html.reduced .grain { display: none; }
+html.reduced .mat .tag { transform: none; }
+html.reduced .lab-btn:active { transform: none; }

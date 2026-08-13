@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2e9d8">
+  <meta name="description" content="Four strange little games about Bloopy, fish, snacks, leaks, light, and momentum.">
+  <title>BLOOPY FIELD STATION</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Bloopy Field Station, home">
+      <span class="wordmark-kicker">EXPERIMENTAL AQUATICS UNIT</span>
+      <strong>BLOOPY<br>FIELD STATION</strong>
+    </a>
+    <div class="status-cluster" aria-label="Collection status">
+      <div><span>CARE STREAK</span><b id="streakValue">0</b><small id="streakNote">begin with any expedition</small></div>
+      <div><span>EXPEDITIONS</span><b id="playValue">0</b><small>across four habitats</small></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">FIELD REPORT 08.08.26 / FOUR LIVE SPECIMENS</p>
+        <h1 id="hero-title">ONE SMALL FRIEND.<br><em>FOUR VERY DIFFERENT JOBS.</em></h1>
+        <p class="lede">A tiny game anthology grown from VS Code's hidden aquarium and pet. Plug a crisis. Broadcast a snack. Weave a garden. Become the projectile.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#expeditions">CHOOSE AN EXPEDITION <span>↓</span></a>
+          <button id="motionToggle" class="text-action" type="button" aria-pressed="false">MOTION: FULL</button>
+        </div>
+      </div>
+
+      <div class="tank-wrap" id="tankWrap">
+        <div class="tank-label"><span>COMMUNAL TANK / CLICK TO FEED</span><b id="mood">MOOD: CURIOUS</b></div>
+        <canvas id="tank" aria-hidden="true"></canvas>
+        <button id="bloopy" type="button" aria-label="Bloopy. Drag Bloopy around the tank." title="Drag me">
+          <i class="eye left"><i></i></i><i class="eye right"><i></i></i><span class="mouth"></span>
+        </button>
+        <p class="drag-note" aria-hidden="true">DRAG THE RESEARCH ASSISTANT →</p>
+      </div>
+    </section>
+
+    <section class="thesis" aria-label="Design thesis">
+      <p>The original toys taught us that charm is not a sprite. It is <b>body language before consequence</b>, a joke held one beat too long, a streak that forgives you, and a creature that quietly explains the system it lives in.</p>
+    </section>
+
+    <section class="expeditions" id="expeditions" aria-labelledby="expedition-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SELECT A TEST CHAMBER</p>
+          <h2 id="expedition-title">THE EXPEDITIONS</h2>
+        </div>
+        <p>No installs. No accounts. No network calls.<br>Sound is synthesized in your browser.</p>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card crisis" data-game="hold-this">
+          <div class="card-number">01 / SURVIVAL</div>
+          <div class="card-art" aria-hidden="true">
+            <span class="waterline"></span><i class="leak l1"></i><i class="leak l2"></i>
+            <span class="mini-bloopy"></span><span class="spray"></span>
+          </div>
+          <div class="card-body">
+            <p class="role">BLOOPY AS <b>THE PLUG</b></p>
+            <h3>BLOOPY,<br>HOLD THIS!</h3>
+            <p>The tank is failing. Plug the spray, feed the frightened repair crew, and keep everyone wet until sunrise.</p>
+            <ul><li>2–3 minute shift</li><li>caretaker triage</li><li>ranked finale</li></ul>
+          </div>
+          <a class="play-link" href="../hold-this/index.html" data-launch="hold-this"><span>START THE SHIFT</span><b>↗</b></a>
+        </article>
+
+        <article class="game-card radio" data-game="snackwave">
+          <div class="card-number">02 / AUDIOVISUAL</div>
+          <div class="card-art" aria-hidden="true">
+            <span class="moon"></span><i class="wave w1"></i><i class="wave w2"></i><i class="wave w3"></i>
+            <span class="radio-fish">♪</span>
+          </div>
+          <div class="card-body">
+            <p class="role">BLOOPY AS <b>THE LENS</b></p>
+            <h3>SNACKWAVE<br><em>FM</em></h3>
+            <p>Transmit edible ripples. Bend them through one highly refractive friend. Accidentally compose the midnight fish report.</p>
+            <ul><li>75-second broadcast</li><li>playable instrument</li><li>phrase archive</li></ul>
+          </div>
+          <a class="play-link" href="../snackwave/index.html" data-launch="snackwave"><span>GO ON AIR</span><b>↗</b></a>
+        </article>
+
+        <article class="game-card loom" data-game="glowloom">
+          <div class="card-number">03 / ART GAME</div>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 400 230"><path d="M45 170 C75 20 235 205 345 42 C180 65 195 210 70 88 C250 42 330 195 45 170Z"/><circle cx="70" cy="88" r="7"/><circle cx="345" cy="42" r="7"/><circle cx="235" cy="175" r="7"/></svg>
+          </div>
+          <div class="card-body">
+            <p class="role">BLOOPY AS <b>THE SHUTTLE</b></p>
+            <h3>GLOWLOOM<br>POND</h3>
+            <p>Bond with a koi and weave living thread around pearls. At dusk, your loops crystallize into a named night garden.</p>
+            <ul><li>90-second ritual</li><li>generative keepsake</li><li>no fail state</li></ul>
+          </div>
+          <a class="play-link" href="../glowloom/index.html" data-launch="glowloom"><span>ENTER THE POND</span><b>↗</b></a>
+        </article>
+
+        <article class="game-card belly" data-game="bellyshot">
+          <div class="card-number">04 / ARCADE</div>
+          <div class="card-art" aria-hidden="true">
+            <span class="sling"></span><i class="bumper b1"></i><i class="bumper b2"></i><i class="bumper b3"></i>
+            <span class="trajectory">• • • • • •</span>
+          </div>
+          <div class="card-body">
+            <p class="role">BLOOPY AS <b>THE PROJECTILE</b></p>
+            <h3>BELLYSHOT!</h3>
+            <p>Feed fish into soft bumpers, pull Bloopy back, and release a spectacularly irresponsible bank shot.</p>
+            <ul><li>five-shot runs</li><li>tactical puffing</li><li>chain scoring</li></ul>
+          </div>
+          <a class="play-link" href="../bellyshot/index.html" data-launch="bellyshot"><span>TAKE THE SHOT</span><b>↗</b></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="field-notes" aria-labelledby="notes-title">
+      <div>
+        <p class="eyebrow">DESIGN DNA / NOT A FRANCHISE BIBLE</p>
+        <h2 id="notes-title">WHAT SURVIVED<br>THE MUTATION</h2>
+      </div>
+      <ol>
+        <li><b>01</b><span><strong>Characters are interfaces.</strong> Bloopy strains, stares, wobbles, and resists before a tooltip is needed.</span></li>
+        <li><b>02</b><span><strong>Burst, then breathe.</strong> Panic is funny when the quiet moments let affection accumulate.</span></li>
+        <li><b>03</b><span><strong>Failure keeps the story.</strong> Streaks park. Gardens remain. Broadcasts archive. Restarting is an invitation.</span></li>
+        <li><b>04</b><span><strong>Secrets reward curiosity.</strong> The moon may be a button. Bloopy may remember what you typed.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>BLOOPY FIELD STATION</span>
+    <p>Four zero-dependency browser experiments. Best with sound. Kind to reduced motion.</p>
+    <a href="#top">BACK TO SURFACE ↑</a>
+  </footer>
+
+  <p id="liveRegion" class="sr-only" aria-live="polite"></p>
+  <script src="../app.js"></script>
+</body>
+</html>

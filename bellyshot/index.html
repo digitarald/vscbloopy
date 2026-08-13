@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BELLYSHOT!</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- UI Overlay -->
+    <div id="ui-layer" class="starting">
+      <div class="top-bar">
+        <div class="score-container">
+          <span class="label">SCORE</span>
+          <span id="score-display">0</span>
+        </div>
+        <div class="shots-container">
+          <span class="label">SHOTS</span>
+          <span id="shots-display">5</span>
+        </div>
+      </div>
+      
+      <div id="multiplier-display" class="hidden">x1</div>
+      
+      <div class="controls">
+        <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
+        <button id="restart-btn" aria-label="Restart Game">🔄</button>
+      </div>
+
+      <div id="start-screen">
+        <p class="start-kicker">SOFT-BODY TRICK SHOTS</p>
+        <h1>BELLYSHOT!</h1>
+        <p>Pull Bloopy to shoot. Feed fish into temporary bumpers. Clear every bubble before you run out of shots.</p>
+        <button id="start-btn">TAKE THE FIRST SHOT</button>
+      </div>
+      
+      <!-- Game Over Screen -->
+      <div id="game-over-screen" class="hidden">
+        <h1>OUT OF SHOTS</h1>
+        <div class="final-score">FINAL SCORE: <span id="final-score-display">0</span></div>
+        <button id="play-again-btn">PLAY AGAIN</button>
+      </div>
+
+      <!-- Keyboard Accessibility Hint -->
+      <div id="a11y-hint">Tab to navigate. Enter to puff fish or aim Bloopy.</div>
+      <div id="a11y-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    
+    <!-- Hidden buttons for accessibility focus mapping -->
+    <div id="a11y-layer"></div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="main.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071d2d" />
+    <meta
+      name="description"
+      content="SNACKWAVE FM — a tiny underwater instrument about snacks, singing fish, and one highly refractive friend."
+    />
+    <title>SNACKWAVE FM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas
+      id="sea"
+      tabindex="0"
+      role="application"
+      aria-label="Snackwave ocean instrument. Press 1 through 5 to send snack waves. Use arrow keys to move Bloopy."
+    ></canvas>
+
+    <header class="station-panel" aria-label="Station status">
+      <div class="brand-lockup">
+        <div class="signal-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <p class="eyebrow">LIVE BELOW THE FOOD COURT</p>
+          <h1>SNACKWAVE <em>FM</em></h1>
+        </div>
+      </div>
+
+      <div class="readout" aria-live="polite">
+        <div class="readout-cell score-cell">
+          <span>SCORE</span>
+          <strong id="score">000000</strong>
+        </div>
+        <div class="readout-cell">
+          <span>AIRTIME</span>
+          <strong id="timer">1:15</strong>
+        </div>
+        <div class="readout-cell tide-cell" aria-label="Audible tide timing pulse">
+          <span>TIDE</span>
+          <div id="tidePulse" class="tide-pulse" aria-hidden="true"><i></i><b>SYNC</b></div>
+        </div>
+        <div class="readout-cell high-cell">
+          <span>BEST</span>
+          <strong id="highScore">000000</strong>
+        </div>
+      </div>
+
+      <nav class="utility-controls" aria-label="Game controls">
+        <button id="muteButton" class="utility-button" type="button" aria-pressed="false">
+          <span aria-hidden="true">◖</span> SOUND
+        </button>
+        <button id="motionButton" class="utility-button" type="button" aria-pressed="false">
+          <span aria-hidden="true">≈</span> MOTION
+        </button>
+        <button id="restartButton" class="utility-button" type="button">
+          <span aria-hidden="true">↻</span> RESTART
+        </button>
+      </nav>
+    </header>
+
+    <div id="coach" class="coach" aria-hidden="true">
+      <span class="coach-index">TRANSMISSION</span>
+      <strong id="coachText">Choose a snack. Disturb the peace.</strong>
+    </div>
+
+    <div id="combo" class="combo" aria-hidden="true">
+      <span id="comboLabel">BUTTERY CHORD</span>
+      <strong id="comboValue">+120</strong>
+    </div>
+
+    <div id="secretBadge" class="secret-badge" hidden>
+      <span>✦</span> UNLICENSED FREQUENCY
+    </div>
+
+    <div id="signalStatus" class="signal-status" role="status" aria-live="polite">
+      <div class="capacity-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <b id="capacityText">3 SIGNALS READY</b>
+      <small id="capacityDetail">CHANNELS RECHARGE IN 1.7s</small>
+    </div>
+
+    <section class="instrument-dock" aria-label="Snack transmitters">
+      <div class="dock-copy" aria-hidden="true">
+        <span>TRANSMIT</span>
+        <small>1—5</small>
+      </div>
+      <div class="snack-keys">
+        <button class="snack-key taco" type="button" data-food="0" aria-label="1: Transmit taco wave">
+          <kbd>1</kbd><span class="food-icon" aria-hidden="true"><i></i></span><b>TACO</b>
+        </button>
+        <button class="snack-key donut" type="button" data-food="1" aria-label="2: Transmit donut wave">
+          <kbd>2</kbd><span class="food-icon" aria-hidden="true"><i></i></span><b>DONUT</b>
+        </button>
+        <button class="snack-key fries" type="button" data-food="2" aria-label="3: Transmit fries wave">
+          <kbd>3</kbd><span class="food-icon" aria-hidden="true"><i></i><i></i><i></i></span><b>FRIES</b>
+        </button>
+        <button class="snack-key soda" type="button" data-food="3" aria-label="4: Transmit soda wave">
+          <kbd>4</kbd><span class="food-icon" aria-hidden="true"><i></i></span><b>FIZZ</b>
+        </button>
+        <button class="snack-key pickle" type="button" data-food="4" aria-label="5: Transmit pickle wave">
+          <kbd>5</kbd><span class="food-icon" aria-hidden="true"><i></i></span><b>PICKLE</b>
+        </button>
+      </div>
+      <div class="dock-hint">
+        <span>DRAG BLOOPY</span>
+        <small>ARROWS MOVE · M MUTES</small>
+      </div>
+    </section>
+
+    <section id="startScreen" class="modal-screen" aria-labelledby="startTitle">
+      <div class="broadcast-card start-card">
+        <div class="card-stamp">75 SECOND BROADCAST LICENSE</div>
+        <p class="card-kicker">THE MIDNIGHT BUFFET PRESENTS</p>
+        <h2 id="startTitle">SNACK<br /><span>WAVE</span> FM</h2>
+        <p class="lede">
+          Click food to make sound visible. Fish caught by a ripple sing.
+          <strong>Move Bloopy into the signal to bend time.</strong>
+        </p>
+        <div class="mini-instructions" aria-label="How to play">
+          <div><span>01</span><b>SEND</b><small>snack waves</small></div>
+          <div><span>02</span><b>BEND</b><small>with Bloopy</small></div>
+          <div><span>03</span><b>DISCOVER</b><small>strange harmony</small></div>
+        </div>
+        <button id="startButton" class="primary-button" type="button">
+          <span>GO ON AIR</span><i aria-hidden="true">▶</i>
+        </button>
+        <p class="fine-print">HEADPHONES DELIGHTFUL · SOUND STARTS AFTER THIS BUTTON</p>
+      </div>
+    </section>
+
+    <section id="endScreen" class="modal-screen end-screen" aria-labelledby="endTitle" hidden>
+      <div class="broadcast-card end-card">
+        <div class="card-stamp">TRANSMISSION ARCHIVED</div>
+        <p class="card-kicker" id="endKicker">THE FISH HAVE FILED THEIR REPORT</p>
+        <div class="end-hero">
+          <h2 id="endTitle">A VERY<br /><span>EDIBLE</span> SIGNAL</h2>
+          <div class="final-score">
+            <span>FINAL SCORE</span>
+            <strong id="finalScore">000000</strong>
+            <small id="scoreSummary">4 harmonies · 7 discoveries</small>
+          </div>
+        </div>
+        <div class="phrase-block">
+          <div class="phrase-heading">
+            <span>YOUR BEST PHRASE</span>
+            <small id="phraseDuration">3.8 SEC</small>
+          </div>
+          <div id="phraseTape" class="phrase-tape" aria-label="Best phrase notes"></div>
+        </div>
+        <div class="end-actions">
+          <button id="replayButton" class="secondary-button" type="button">▶ REPLAY PHRASE</button>
+          <button id="againButton" class="primary-button compact" type="button">NEW BROADCAST</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="liveRegion" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="rules.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

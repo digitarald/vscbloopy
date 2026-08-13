@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06070a" />
+  <title>NIGHTSTONE — a specimen you press by hand</title>
+  <link rel="stylesheet" href="../shared/pet-sprite.css" />
+  <link rel="stylesheet" href="css/nightstone.css" />
+</head>
+<body>
+  <!-- The specimen scene -->
+  <main id="scene" aria-label="Nightstone specimen case">
+    <canvas id="stone-canvas" aria-hidden="true"></canvas>
+    <!-- the real shared pixel Bloopy lives here, dragged by hand -->
+    <div id="pet-holder"></div>
+    <p id="hint" class="hint" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Controls -->
+  <div id="controls" class="controls">
+    <button id="replay-btn" class="btn" hidden>Replay lullaby</button>
+    <button id="reveal-btn" class="btn" hidden>Reveal</button>
+    <button id="reduce-btn" class="btn" aria-pressed="false">Motion: full</button>
+    <button id="mute-btn" class="btn" aria-pressed="false">Sound: on</button>
+  </div>
+
+  <!-- Collapsible mock agent / focus panel -->
+  <aside id="panel" class="panel" aria-label="Mock agent and focus signals">
+    <button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-body">
+      agent &amp; focus signals <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div id="panel-body" class="panel-body">
+      <p class="panel-note">These stir the <b>weather only</b>. Pass and fail look identical.
+      The stone, its notes, and the gift never read them — try <b>Random signals</b>.</p>
+      <div class="panel-row">
+        <button id="sig-focus" class="chip">Focus: present</button>
+        <button id="sig-draft" class="chip" aria-pressed="false">Draft</button>
+      </div>
+      <div class="panel-row">
+        <button id="sig-task" class="chip">Task ▶</button>
+        <button id="sig-done-ok" class="chip">Done ✓</button>
+        <button id="sig-done-fail" class="chip">Done ✗</button>
+      </div>
+      <div class="panel-row">
+        <button id="sig-approve" class="chip">Approval?</button>
+        <button id="sig-resolve" class="chip">Resolve</button>
+      </div>
+      <div class="panel-row">
+        <button id="sig-script" class="chip" aria-pressed="false">Scripted agent: off</button>
+        <button id="sig-random" class="chip" aria-pressed="false">Random signals: off</button>
+      </div>
+      <p id="panel-read" class="panel-read">weather: idle</p>
+      <p class="panel-tip">Focus → away, then back, may leave one quiet gift facet — once per absence.</p>
+    </div>
+  </aside>
+
+  <!-- Shared runtime (no asset copies; loaded from ../shared) -->
+  <script src="../shared/pet-sprite.js"></script>
+  <script src="../shared/ambient-source.js"></script>
+  <!-- Nightstone -->
+  <script src="js/ns-core.js"></script>
+  <script src="js/ns-audio.js"></script>
+  <script src="js/ns-render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

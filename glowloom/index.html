@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03080f" />
+  <title>GLOWLOOM POND — weave a night garden of light</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- The living pond -->
+  <canvas id="pond" tabindex="0" aria-label="Glowloom Pond play area. Guide Bloopy with the pointer or arrow keys; feed the koi to weave loops of light."></canvas>
+
+  <!-- HUD -->
+  <header id="hud" aria-hidden="false">
+    <div class="hud-item">
+      <span class="hud-label">GARDEN</span>
+      <span id="score" class="hud-value">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">DUSK IN</span>
+      <span id="time" class="hud-value">90s</span>
+    </div>
+    <div class="hud-item hud-warmth">
+      <span class="hud-label">BOND</span>
+      <span class="warmth-bar"><i id="warmth-fill"></i></span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">HABITATS</span>
+      <span id="habitats" class="hud-value">0</span>
+    </div>
+    <div id="streak" class="streak" aria-hidden="true">×2</div>
+  </header>
+
+  <!-- Contextual hint + queued poetic/score toasts -->
+  <p id="hint" class="hint" role="status"></p>
+  <div id="toast-stack" class="toast-stack" role="status" aria-live="off"></div>
+
+  <!-- Controls -->
+  <div id="controls" class="controls">
+    <button id="reduced-btn" class="ctl wide" aria-pressed="false">〰 Motion: full</button>
+    <button id="help-btn" class="ctl" aria-label="Help and controls">?</button>
+    <button id="mute-btn" class="ctl" aria-pressed="false" aria-label="Mute audio">🔊</button>
+  </div>
+
+  <!-- Pause indicator -->
+  <div id="pause-indicator" class="pause-indicator" aria-hidden="true">paused · press P</div>
+
+  <!-- Screen-reader live region -->
+  <div id="aria-live" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Start overlay -->
+  <div id="start-overlay" class="overlay show" aria-hidden="false">
+    <div class="panel start-panel">
+      <h1 class="title">GLOWLOOM<span>POND</span></h1>
+      <p class="tagline">Feed the koi. Bond the thread to Bloopy. Weave loops of light around the pearls and let them crystallize into a stained‑glass night garden.</p>
+      <ul class="how">
+        <li><b>Guide</b> Bloopy with your pointer <span class="muted">(or arrow / WASD keys)</span>.</li>
+        <li><b>Feed</b> the koi — tap the water <span class="muted">(or press Space / F)</span>. This awakens a luminous thread.</li>
+        <li><b>Weave</b> loops: cross the thread over itself to crystallize a habitat.</li>
+        <li><b>Enclose pearls</b>, overlap colours, and close loops in quick <b>streaks</b> for richer gardens.</li>
+        <li>After ~90 seconds, <b>dusk</b> falls and your garden is sealed as a keepsake.</li>
+      </ul>
+      <button id="begin-btn" class="primary">Enter the pond</button>
+      <p class="fineprint">Best with sound on · headphones lovely · no network, nothing tracked</p>
+    </div>
+  </div>
+
+  <!-- End / collectible overlay -->
+  <div id="end-overlay" class="overlay" aria-hidden="true">
+    <div class="panel end-panel">
+      <p class="collectible-kicker">a collectible night garden</p>
+      <h2 id="garden-name" class="garden-name">The Quiet Bloom of Small Wonders</h2>
+      <div class="final">
+        <span class="final-label">RESONANCE</span>
+        <span id="final-score" class="final-score">0</span>
+        <span id="best-line" class="best-line">best 0</span>
+      </div>
+      <ul id="stat-list" class="stat-list"></ul>
+      <div class="end-actions">
+        <button id="replay-btn" class="primary">Weave another <span class="muted">(R)</span></button>
+        <button id="replay-seed-btn" class="secondary">Replay this seed</button>
+        <button id="save-btn" class="secondary">Save image ✶</button>
+        <button id="view-garden-btn" class="secondary">View garden</button>
+      </div>
+      <p id="seed-tag" class="seed-tag">seed —</p>
+    </div>
+  </div>
+
+  <!-- Floating control to re-open the summary after viewing the garden -->
+  <button id="summary-btn" class="summary-btn hidden" aria-label="Show garden summary">✶ Summary</button>
+
+  <!-- Help panel -->
+  <div id="help-panel" class="help-panel hidden" role="dialog" aria-label="Controls and accessibility" aria-hidden="true">
+    <div class="panel">
+      <h3>How to play &amp; controls</h3>
+      <dl class="keys">
+        <div><dt>Move Bloopy</dt><dd>Pointer / drag, or Arrow keys / WASD</dd></div>
+        <div><dt>Feed the koi</dt><dd>Tap the water (a tap, not a drag), or Space / F</dd></div>
+        <div><dt>Weave a habitat</dt><dd>Loop Bloopy so the thread crosses itself — a dashed cue forecasts the close</dd></div>
+        <div><dt>The clock</dt><dd>Dusk's 90s only starts after your first woven habitat</dd></div>
+        <div><dt>Mute audio</dt><dd>M · or the 🔊 button</dd></div>
+        <div><dt>Reduced motion</dt><dd>Motion button (respects your system setting)</dd></div>
+        <div><dt>Pause</dt><dd>P</dd></div>
+        <div><dt>Weave again</dt><dd>R (after dusk) · or replay the same seed</dd></div>
+        <div><dt>Help / close</dt><dd>H or ? · Esc to close</dd></div>
+      </dl>
+      <h3>Scoring, gently</h3>
+      <p class="help-scoring">Bigger loops help but with <em>diminishing returns</em> — many tender loops beat one giant one. Enclosing more <b>pearls</b> rewards complexity. Overlapping colours and making them <b>harmonize</b> earns bonuses. Tiny intimate loops around a single pearl earn a <b>lullaby</b>. Feeding keeps the <b>bond</b> warm, which enriches every habitat. Rare wonders may drift in.</p>
+      <button id="close-help" class="secondary">Close</button>
+    </div>
+  </div>
+
+  <!-- Ordered classic scripts: file:// friendly, no modules/network -->
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

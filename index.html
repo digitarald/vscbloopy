@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151411">
+  <meta name="description" content="Seven experimental browser games about a tiny pixel pet, built across two collaborative design rounds.">
+  <meta property="og:title" content="Bloopy Field Station">
+  <meta property="og:description" content="Two rounds. Seven playable experiments. One very expressive pet.">
+  <meta property="og:type" content="website">
+  <title>Bloopy Field Station — Two Rounds of Tiny Games</title>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23151411'/><path d='M7 21V12l5-5h10l4 5v9l-5 5H12z' fill='%2323a8f2'/><rect x='11' y='15' width='3' height='3' fill='%23151411'/><rect x='19' y='15' width='3' height='3' fill='%23151411'/></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <a class="mark" href="#top" aria-label="Bloopy Field Station home">
+      <span class="mark-dot" aria-hidden="true"></span>
+      <span>BLOOPY FIELD STATION</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#rounds">The rounds</a>
+      <a href="#principles">Principles</a>
+      <a href="https://github.com/digitarald/vscbloopy">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">A COLLABORATIVE GAME-DESIGN EXPEDITION</p>
+        <h1 id="hero-title">One tiny pet.<br><em>Seven strange jobs.</em></h1>
+        <p class="intro">
+          What happens when the hidden fish and pixel pet inside VS Code escape
+          the editor? Two rounds of designers, programmers, artists, critics,
+          and systems archaeologists kept asking <q>How might we…?</q>
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#rounds">Explore both rounds ↓</a>
+          <a class="button button-quiet" href="round2/shared/demo.html">Meet the pixel pet</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Animated Bloopy specimen">
+        <div class="registration r-one">ROUND 01</div>
+        <div class="registration r-two">ROUND 02</div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="portal-pet" id="portalPet" aria-hidden="true">
+          <span class="antenna a-left"></span>
+          <span class="antenna a-right"></span>
+          <i class="pet-eye eye-left"></i>
+          <i class="pet-eye eye-right"></i>
+          <span class="pet-mouth"></span>
+        </div>
+        <p class="stage-note">DRAG THE QUESTION<br>UNTIL IT BECOMES A GAME</p>
+      </div>
+    </section>
+
+    <section class="manifesto" aria-label="Project summary">
+      <p>
+        Not one game stretched seven ways. A mascot becomes
+        <strong>a plug, a lens, a shuttle, a projectile, a witness, a press,</strong>
+        and <strong>an explorer of impossible rooms.</strong>
+      </p>
+    </section>
+
+    <section class="rounds" id="rounds" aria-labelledby="rounds-title">
+      <div class="section-heading">
+        <p class="kicker">THE COMPLETE FIELD RECORD</p>
+        <h2 id="rounds-title">Two cabinets.<br>Choose a door.</h2>
+      </div>
+
+      <div class="round-grid">
+        <article class="round-card round-one">
+          <div class="round-card-head">
+            <span>ROUND 01</span>
+            <span>4 FOREGROUND GAMES</span>
+          </div>
+          <div class="round-visual" aria-hidden="true">
+            <span class="round-blob"></span>
+            <span class="fish fish-a"></span>
+            <span class="fish fish-b"></span>
+            <span class="ripple"></span>
+            <span class="thread"></span>
+          </div>
+          <div class="round-card-copy">
+            <p class="round-mode">THE FIELD STATION</p>
+            <h3>Bright, loud,<br>immediately playable.</h3>
+            <p>
+              Caretaker crisis, edible pirate radio, luminous weaving, and
+              soft-body trick shots. Four maximalist foreground experiments
+              built from the same small cast.
+            </p>
+            <ul>
+              <li>Bloopy, Hold This!</li>
+              <li>Snackwave FM</li>
+              <li>Glowloom Pond</li>
+              <li>Bellyshot!</li>
+            </ul>
+          </div>
+          <a class="round-link" href="round1/">
+            <span>ENTER ROUND ONE</span><b>↗</b>
+          </a>
+        </article>
+
+        <article class="round-card round-two">
+          <div class="round-card-head">
+            <span>ROUND 02</span>
+            <span>3 AMBIENT GESTURES</span>
+          </div>
+          <div class="round-visual cabinet-visual" aria-hidden="true">
+            <span class="lamp"></span>
+            <span class="index-card c-one"></span>
+            <span class="index-card c-two"></span>
+            <span class="index-card c-three"></span>
+            <span class="drawer-pull"></span>
+          </div>
+          <div class="round-card-copy">
+            <p class="round-mode">AFTER HOURS</p>
+            <h3>Quiet, interruptible,<br>made to wait.</h3>
+            <p>
+              Three pet-first ideas for the spaces between work: amend a tiny
+              mishap, press a mineral lullaby, and fold an impossible room.
+              Absence may author. It never audits.
+            </p>
+            <ul>
+              <li>The Held Cause</li>
+              <li>Nightstone</li>
+              <li>Fold Orchard</li>
+              <li>Shared pixel-pet runtime</li>
+            </ul>
+          </div>
+          <a class="round-link" href="round2/">
+            <span>OPEN AFTER HOURS</span><b>↗</b>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="principles" id="principles" aria-labelledby="principles-title">
+      <div class="principles-intro">
+        <p class="kicker">WHAT THE PET TAUGHT US</p>
+        <h2 id="principles-title">Charm is<br>systems design.</h2>
+      </div>
+      <ol>
+        <li>
+          <span>01</span>
+          <div><strong>Body language before chrome.</strong><p>The character leans, resists, looks, sleeps, and celebrates before the interface explains.</p></div>
+        </li>
+        <li>
+          <span>02</span>
+          <div><strong>Absence may author, never audit.</strong><p>Nothing decays because you left. Background time may make one gift, never an inbox.</p></div>
+        </li>
+        <li>
+          <span>03</span>
+          <div><strong>Work has no valence.</strong><p>A green build is not prettier than a red one. Agent signals are weather, not judgment.</p></div>
+        </li>
+        <li>
+          <span>04</span>
+          <div><strong>Keep every good mutation.</strong><p>Each evolution lives beside its ancestor. New ideas never overwrite the weird old ones.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="open-source">
+      <div>
+        <p class="kicker">OPEN FIELD NOTES</p>
+        <h2>View source.<br>Run locally.<br>Make it stranger.</h2>
+      </div>
+      <div class="open-source-copy">
+        <p>
+          Everything runs as dependency-free HTML, CSS, Canvas, SVG, and
+          WebAudio. The Round Two pet runtime uses MIT-licensed artwork from
+          Code - OSS with attribution preserved in the repository.
+        </p>
+        <a class="button button-primary" href="https://github.com/digitarald/vscbloopy">Browse the repository ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>BLOOPY FIELD STATION · 2026</span>
+    <p>Seven experiments. No accounts, analytics, packages, or external requests.</p>
+    <a href="#top">Back to surface ↑</a>
+  </footer>
+
+  <script src="portal.js"></script>
+</body>
+</html>
